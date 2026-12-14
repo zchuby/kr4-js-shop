@@ -39,6 +39,17 @@
     const card = document.createElement('article');
     card.classList.add('product-card');
 
+    // Избранное: ★ в углу карточки.
+    const favorite = document.createElement('button');
+    favorite.type = 'button';
+    const isFav = window.DecotaUser && window.DecotaUser.isFavorite(product.id);
+    favorite.className = isFav ? 'product-card__favorite product-card__favorite--active' : 'product-card__favorite';
+    favorite.setAttribute('aria-pressed', String(Boolean(isFav)));
+    favorite.setAttribute('aria-label', isFav ? 'Убрать из избранного' : 'Добавить в избранное');
+    favorite.dataset.favoriteId = String(product.id);
+    favorite.textContent = isFav ? '★' : '☆';
+    card.append(favorite);
+
     const category = CATEGORIES.find((item) => item.id === product.category);
 
     const image = document.createElement('img');
@@ -150,8 +161,14 @@
     });
   }
 
-  // Делегирование: «В корзину» и «Подробнее» (модалка товара).
+  // Делегирование: избранное, «В корзину», «Подробнее» (модалка товара).
   grid.addEventListener('click', (event) => {
+    const favButton = event.target.closest('[data-favorite-id]');
+    if (favButton && window.DecotaUser) {
+      window.DecotaUser.toggleFavorite(Number(favButton.dataset.favoriteId));
+      render();
+      return;
+    }
     const cartButton = event.target.closest('[data-cart-id]');
     if (cartButton && window.RakursCart) {
       window.RakursCart.add(Number(cartButton.dataset.cartId));

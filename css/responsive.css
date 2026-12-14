@@ -5,9 +5,10 @@
 
 /* ===== Мобильная база ===== */
 .site-header__inner {
-  flex-direction: column;
-  align-items: stretch;
+  flex-wrap: wrap;
 }
+
+.site-header__tools { order: 3; }
 
 .site-header__toggle { display: inline-flex; }
 

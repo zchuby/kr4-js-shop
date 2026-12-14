@@ -12,6 +12,7 @@
   <script src="js/cart.js" defer></script>
   <script src="js/validation.js" defer></script>
   <script src="js/modal.js" defer></script>
+  <script src="js/user.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -20,10 +21,6 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">DECOTA</a>
-
-      <button class="theme-toggle" type="button" aria-label="Включить тёмную тему">🌙</button>
-
-      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
 
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
@@ -34,6 +31,12 @@
           <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
+
+      <div class="site-header__tools">
+        <a class="header-user" href="profile.html">Войти</a>
+        <button class="theme-toggle" type="button" aria-label="Включить тёмную тему">🌙</button>
+        <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
+      </div>
     </div>
   </header>
 

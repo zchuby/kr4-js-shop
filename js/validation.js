@@ -55,6 +55,17 @@
     hideErrors(form);
 
     if (window.RakursCart) {
+      // Заказ уходит в личный кабинет: состав + сумма на момент оформления.
+      if (window.DecotaUser && typeof products !== 'undefined') {
+        const items = window.RakursCart.read().map((item) => {
+          const product = products.find((p) => p.id === item.id);
+          return product
+            ? { id: item.id, title: product.title, price: product.price, quantity: item.quantity }
+            : null;
+        }).filter(Boolean);
+        const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        window.DecotaUser.addOrder(items, total);
+      }
       window.RakursCart.clear();
       document.dispatchEvent(new CustomEvent('cart:changed'));
     }
