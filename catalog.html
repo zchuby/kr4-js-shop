@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Все залы фотостудии «Ракурс»: 15 залов на трёх локациях Москвы с фото, площадью и ценой — от 1000 до 3800 руб./час.">
-  <title>Наши залы — 15 залов от 1000 руб./час — Ракурс</title>
+  <meta name="description" content="Каталог залов фотостудии «Ракурс»: поиск по названию, фильтр по локации и сортировка по цене. Карточки залов формируются скриптом.">
+  <title>Наши залы — Ракурс</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/modal.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -22,6 +27,7 @@
         <ul class="site-nav__list">
           <li><a class="site-nav__link" href="index.html">Главная</a></li>
           <li><a class="site-nav__link site-nav__link--active" href="catalog.html">Наши залы</a></li>
+          <li><a class="site-nav__link" href="cart.html">Корзина <span class="cart-count" hidden></span></a></li>
           <li><a class="site-nav__link" href="order.html">Бронирование</a></li>
           <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
@@ -37,311 +43,62 @@
       </ul>
 
       <h1 class="page-title">Наши залы</h1>
-      <p class="page-lead">15 залов в трёх локациях Москвы. Цены указаны за час аренды.</p>
+      <p class="page-lead">Залы в трёх локациях Москвы. Цены указаны за час аренды.</p>
 
       <div class="catalog-layout">
-        <aside class="catalog-filters" aria-label="Фильтры залов">
-          <h2 class="catalog-filters__title">Фильтры</h2>
+        <aside class="catalog-filters" aria-label="Поиск и фильтры залов">
+          <h2 class="catalog-filters__title">Поиск и фильтры</h2>
           <form class="filters" action="#" method="get">
             <fieldset class="filters__group">
+              <legend>Поиск по названию</legend>
+              <label class="filters__option visually-hidden" for="catalog-search">Название зала</label>
+              <input class="filters__input" id="catalog-search" name="search" type="search"
+                     placeholder="Например: циклорама" autocomplete="off">
+            </fieldset>
+
+            <fieldset class="filters__group">
               <legend>Локация</legend>
-              <label class="filters__option"><input type="checkbox" name="location" value="baumanskaya" checked> Бауманская</label>
-              <label class="filters__option"><input type="checkbox" name="location" value="dmitrovskaya" checked> Дмитровская</label>
-              <label class="filters__option"><input type="checkbox" name="location" value="preobrazhenskaya" checked> Преображенская пл.</label>
+              <label class="filters__option visually-hidden" for="catalog-category">Локация</label>
+              <select class="filters__input" id="catalog-category" name="category">
+                <option value="all" selected>Все локации</option>
+                <option value="baumanskaya">Бауманская</option>
+                <option value="dmitrovskaya">Дмитровская</option>
+                <option value="preobrazhenskaya">Преображенская площадь</option>
+              </select>
             </fieldset>
+
             <fieldset class="filters__group">
-              <legend>Цена, руб./час</legend>
-              <label class="filters__option" for="price-from">От</label>
-              <input class="filters__input" id="price-from" name="price-from" type="number" min="0" step="100" placeholder="1000">
-              <label class="filters__option" for="price-to">До</label>
-              <input class="filters__input" id="price-to" name="price-to" type="number" min="0" step="100" placeholder="3800">
+              <legend>Сортировка</legend>
+              <label class="filters__option visually-hidden" for="catalog-sort">Сортировка</label>
+              <select class="filters__input" id="catalog-sort" name="sort">
+                <option value="default" selected>По умолчанию</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="title">По названию (А–Я)</option>
+              </select>
             </fieldset>
-            <fieldset class="filters__group">
-              <legend>Оснащение</legend>
-              <label class="filters__option"><input type="checkbox" name="features" value="ciclorama"> Циклорама</label>
-              <label class="filters__option"><input type="checkbox" name="features" value="blackout-100"> Полный блэкаут</label>
-              <label class="filters__option"><input type="checkbox" name="features" value="windows"> Большие окна</label>
-            </fieldset>
-            <p class="filters__note">Фильтры пока не изменяют список залов.</p>
-            <button class="button" type="submit">Применить</button>
+
+            <p class="filters__note">Поиск срабатывает при вводе, фильтр и сортировка — при выборе значения.</p>
           </form>
         </aside>
 
         <section class="section catalog-products" aria-label="Список залов">
           <h2 class="visually-hidden">Залы</h2>
-          <div class="product-grid">
+          <p class="filters__note" id="catalog-count" role="status" aria-live="polite">Найдено залов: 0</p>
 
-            <article class="product-card">
-              <p class="product-card__category"><a href="category.html">Бауманская</a></p>
-              <picture>
-            <source type="image/webp" srcset="images/zal-atom-480.webp 480w, images/zal-atom-640.webp 640w, images/zal-atom-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-atom-640.jpg" srcset="images/zal-atom-480.jpg 480w, images/zal-atom-640.jpg 640w, images/zal-atom-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Атом: тёмный зал с полным блэкаутом">
-          </picture>
-              <h3 class="product-card__title">Атом</h3>
-              <p class="product-card__description">37 м², блэкаут 100%. Тёмный зал для контент-съёмки.</p>
-              <p class="product-card__price">от 2200 руб./час</p>
-              <div class="product-card__actions">
-                <a class="product-card__link" href="product.html">Подробнее</a>
-                <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-              </div>
-            </article>
+          <div class="product-grid" data-catalog>
+          </div>
 
-            <article class="product-card">
-              <p class="product-card__category"><a href="category.html">Бауманская</a></p>
-              <picture>
-            <source type="image/webp" srcset="images/zal-beton-480.webp 480w, images/zal-beton-640.webp 640w, images/zal-beton-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-beton-640.jpg" srcset="images/zal-beton-480.jpg 480w, images/zal-beton-640.jpg 640w, images/zal-beton-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Бетон: зал с бетонной стеной">
-          </picture>
-              <h3 class="product-card__title">Бетон</h3>
-              <p class="product-card__description">37 м², блэкаут 100%. Бетонная стена, минимализм.</p>
-              <p class="product-card__price">от 2200 руб./час</p>
-              <div class="product-card__actions">
-                <a class="product-card__link" href="product.html">Подробнее</a>
-                <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-              </div>
-            </article>
-
-            <article class="product-card product-card--out-of-stock">
-              <p class="product-card__category"><a href="category.html">Бауманская</a></p>
-              <picture>
-            <source type="image/webp" srcset="images/zal-licey-480.webp 480w, images/zal-licey-640.webp 640w, images/zal-licey-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-licey-640.jpg" srcset="images/zal-licey-480.jpg 480w, images/zal-licey-640.jpg 640w, images/zal-licey-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Лицей: зал с циклорамой">
-          </picture>
-              <h3 class="product-card__title">Лицей</h3>
-              <p class="product-card__description">60 м², циклорама, блэкаут 60%. Временно закрыт на обновление декораций.</p>
-              <p class="product-card__price">от 2500 руб./час</p>
-              <div class="product-card__actions">
-                <a class="product-card__link" href="product.html">Подробнее</a>
-                <span class="button button--disabled product-card__button" aria-disabled="true">Временно закрыт</span>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <p class="product-card__category"><a href="category.html">Бауманская</a></p>
-              <picture>
-            <source type="image/webp" srcset="images/zal-venera-480.webp 480w, images/zal-venera-640.webp 640w, images/zal-venera-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-venera-640.jpg" srcset="images/zal-venera-480.jpg 480w, images/zal-venera-640.jpg 640w, images/zal-venera-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Венера: светлый интерьерный зал">
-          </picture>
-              <h3 class="product-card__title">Венера</h3>
-              <p class="product-card__description">37 м², блэкаут 60%. Нежный интерьерный зал.</p>
-              <p class="product-card__price">от 2000 руб./час</p>
-              <div class="product-card__actions">
-                <a class="product-card__link" href="product.html">Подробнее</a>
-                <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <p class="product-card__category"><a href="category.html">Бауманская</a></p>
-              <picture>
-            <source type="image/webp" srcset="images/zal-albinos-480.webp 480w, images/zal-albinos-640.webp 640w, images/zal-albinos-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-albinos-640.jpg" srcset="images/zal-albinos-480.jpg 480w, images/zal-albinos-640.jpg 640w, images/zal-albinos-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Альбинос: белый зал с циклорамой">
-          </picture>
-              <h3 class="product-card__title">Альбинос</h3>
-              <p class="product-card__description">60 м², циклорама, блэкаут 60%. Белый зал для каталогов.</p>
-              <p class="product-card__price">от 2200 руб./час</p>
-              <div class="product-card__actions">
-                <a class="product-card__link" href="product.html">Подробнее</a>
-                <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <p class="product-card__category"><a href="category.html">Дмитровская</a></p>
-              <picture>
-            <source type="image/webp" srcset="images/zal-urban-480.webp 480w, images/zal-urban-640.webp 640w, images/zal-urban-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-urban-640.jpg" srcset="images/zal-urban-480.jpg 480w, images/zal-urban-640.jpg 640w, images/zal-urban-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Урбан: зал с бетонной стеной в нейтральных тонах">
-          </picture>
-              <h3 class="product-card__title">Урбан</h3>
-              <p class="product-card__description">58 м², блэкаут 100%. Нейтральные оттенки, бетонная стена.</p>
-              <p class="product-card__price">от 2200 руб./час</p>
-              <div class="product-card__actions">
-                <a class="product-card__link" href="product.html">Подробнее</a>
-                <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <p class="product-card__category"><a href="category.html">Дмитровская</a></p>
-              <picture>
-            <source type="image/webp" srcset="images/zal-forma-480.webp 480w, images/zal-forma-640.webp 640w, images/zal-forma-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-forma-640.jpg" srcset="images/zal-forma-480.jpg 480w, images/zal-forma-640.jpg 640w, images/zal-forma-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Форма: зал с геометричными формами">
-          </picture>
-              <h3 class="product-card__title">Форма</h3>
-              <p class="product-card__description">58 м², блэкаут 100%. Геометрия и чистые линии.</p>
-              <p class="product-card__price">от 2000 руб./час</p>
-              <div class="product-card__actions">
-                <a class="product-card__link" href="product.html">Подробнее</a>
-                <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <p class="product-card__category"><a href="category.html">Дмитровская</a></p>
-              <picture>
-            <source type="image/webp" srcset="images/zal-mini-480.webp 480w, images/zal-mini-640.webp 640w, images/zal-mini-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-mini-640.jpg" srcset="images/zal-mini-480.jpg 480w, images/zal-mini-640.jpg 640w, images/zal-mini-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Мини: компактный недорогой зал">
-          </picture>
-              <h3 class="product-card__title">Мини</h3>
-              <p class="product-card__description">20 м², блэкаут 100%. Компактный зал по низкой цене.</p>
-              <p class="product-card__price">от 1000 руб./час</p>
-              <div class="product-card__actions">
-                <a class="product-card__link" href="product.html">Подробнее</a>
-                <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <p class="product-card__category"><a href="category.html">Дмитровская</a></p>
-              <picture>
-            <source type="image/webp" srcset="images/zal-duna-480.webp 480w, images/zal-duna-640.webp 640w, images/zal-duna-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-duna-640.jpg" srcset="images/zal-duna-480.jpg 480w, images/zal-duna-640.jpg 640w, images/zal-duna-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Дюна: зал в песочных тонах">
-          </picture>
-              <h3 class="product-card__title">Дюна</h3>
-              <p class="product-card__description">58 м². Песочные оттенки и мягкий свет.</p>
-              <p class="product-card__price">от 2200 руб./час</p>
-              <div class="product-card__actions">
-                <a class="product-card__link" href="product.html">Подробнее</a>
-                <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <p class="product-card__category"><a href="category.html">Дмитровская</a></p>
-              <picture>
-            <source type="image/webp" srcset="images/zal-nachalo-480.webp 480w, images/zal-nachalo-640.webp 640w, images/zal-nachalo-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-nachalo-640.jpg" srcset="images/zal-nachalo-480.jpg 480w, images/zal-nachalo-640.jpg 640w, images/zal-nachalo-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Начало: зал с угловой циклорамой">
-          </picture>
-              <h3 class="product-card__title">Начало</h3>
-              <p class="product-card__description">30 м², блэкаут 100%. Угловая циклорама недорого.</p>
-              <p class="product-card__price">от 1700 руб./час</p>
-              <div class="product-card__actions">
-                <a class="product-card__link" href="product.html">Подробнее</a>
-                <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-              </div>
-            </article>
-
-            <article class="product-card product-card--new">
-              <span class="product-card__badge product-card__badge--new">Новинка</span>
-              <p class="product-card__category"><a href="category.html">Дмитровская</a></p>
-              <picture>
-            <source type="image/webp" srcset="images/zal-muza-480.webp 480w, images/zal-muza-640.webp 640w, images/zal-muza-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-muza-640.jpg" srcset="images/zal-muza-480.jpg 480w, images/zal-muza-640.jpg 640w, images/zal-muza-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Муза: новый зал с циклорамой">
-          </picture>
-              <h3 class="product-card__title">Муза</h3>
-              <p class="product-card__description">70 м², циклорама, блэкаут 100%. Открыт в 2026 году.</p>
-              <p class="product-card__price">от 2400 руб./час</p>
-              <div class="product-card__actions">
-                <a class="product-card__link" href="product.html">Подробнее</a>
-                <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <p class="product-card__category"><a href="category.html">Преображенская пл.</a></p>
-              <picture>
-            <source type="image/webp" srcset="images/zal-parizh-480.webp 480w, images/zal-parizh-640.webp 640w, images/zal-parizh-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-parizh-640.jpg" srcset="images/zal-parizh-480.jpg 480w, images/zal-parizh-640.jpg 640w, images/zal-parizh-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Париж: интерьерный зал в парижском стиле">
-          </picture>
-              <h3 class="product-card__title">Париж</h3>
-              <p class="product-card__description">86 м², блэкаут 60%. Интерьер в парижском стиле.</p>
-              <p class="product-card__price">от 2200 руб./час</p>
-              <div class="product-card__actions">
-                <a class="product-card__link" href="product.html">Подробнее</a>
-                <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-              </div>
-            </article>
-
-            <article class="product-card product-card--discount">
-              <span class="product-card__badge product-card__badge--discount">Скидка</span>
-              <p class="product-card__category"><a href="category.html">Преображенская пл.</a></p>
-              <picture>
-            <source type="image/webp" srcset="images/zal-baldezh-480.webp 480w, images/zal-baldezh-640.webp 640w, images/zal-baldezh-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-baldezh-640.jpg" srcset="images/zal-baldezh-480.jpg 480w, images/zal-baldezh-640.jpg 640w, images/zal-baldezh-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Балдеж: самый большой зал с циклорамой">
-          </picture>
-              <h3 class="product-card__title">Балдеж</h3>
-              <p class="product-card__description">100 м², циклорама, блэкаут 60%. Самый большой зал.</p>
-              <p class="product-card__price">от 2800 руб./час <span class="product-card__old-price">3200 руб./час</span></p>
-              <div class="product-card__actions">
-                <a class="product-card__link" href="product.html">Подробнее</a>
-                <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-              </div>
-            </article>
-
-            <article class="product-card product-card--hit product-card--featured">
-              <span class="product-card__badge product-card__badge--hit">Хит</span>
-              <p class="product-card__category"><a href="category.html">Преображенская пл.</a></p>
-              <picture>
-            <source type="image/webp" srcset="images/zal-vozduh-480.webp 480w, images/zal-vozduh-640.webp 640w, images/zal-vozduh-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-vozduh-640.jpg" srcset="images/zal-vozduh-480.jpg 480w, images/zal-vozduh-640.jpg 640w, images/zal-vozduh-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Воздух: светлый зал с антресолью">
-          </picture>
-              <h3 class="product-card__title">Воздух</h3>
-              <p class="product-card__description">86 м², антресоль и лестница, большие окна. Самый популярный.</p>
-              <p class="product-card__price">от 3800 руб./час</p>
-              <div class="product-card__actions">
-                <a class="product-card__link" href="product.html">Подробнее</a>
-                <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <p class="product-card__category"><a href="category.html">Преображенская пл.</a></p>
-              <picture>
-            <source type="image/webp" srcset="images/zal-mono-480.webp 480w, images/zal-mono-640.webp 640w, images/zal-mono-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-mono-640.jpg" srcset="images/zal-mono-480.jpg 480w, images/zal-mono-640.jpg 640w, images/zal-mono-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Моно: зал в монохромной гамме">
-          </picture>
-              <h3 class="product-card__title">Моно</h3>
-              <p class="product-card__description">60 м². Монохромная гамма для лукбуков.</p>
-              <p class="product-card__price">от 2200 руб./час</p>
-              <div class="product-card__actions">
-                <a class="product-card__link" href="product.html">Подробнее</a>
-                <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-              </div>
-            </article>
-
+          <div class="catalog-empty" id="catalog-empty" hidden>
+            <h3 class="catalog-empty__title">Ничего не нашлось</h3>
+            <p class="catalog-empty__text">
+              По вашему запросу залов нет. Попробуйте изменить название,
+              выбрать другую локацию или сбросить фильтры.
+            </p>
+            <button class="button" type="button" id="catalog-reset">Сбросить поиск и фильтры</button>
           </div>
         </section>
       </div>
-
-      <section class="section" id="dop-uslugi">
-        <h2 class="section__title">Дополнительные услуги</h2>
-        <p class="page-lead">Заказываются при бронировании или на месте у администратора.</p>
-
-        <ul class="category-links">
-          <li class="category-links__item">
-            <span class="category-links__link">Дополнительный свет Profoto</span>
-            <span class="category-links__note">Ещё 1–3 источника со стойками и модификаторами — 500 руб./час за источник.</span>
-          </li>
-          <li class="category-links__item">
-            <span class="category-links__link">Отпариватель и парогенератор</span>
-            <span class="category-links__note">Подготовка одежды к съёмке — 300 руб. за сессию, при брони от 3 часов бесплатно.</span>
-          </li>
-          <li class="category-links__item">
-            <span class="category-links__link">Гримёрное место для визажиста</span>
-            <span class="category-links__note">Зеркало с подсветкой, стол, розетки — 500 руб./час.</span>
-          </li>
-          <li class="category-links__item">
-            <span class="category-links__link">Прокат одежды и аксессуаров</span>
-            <span class="category-links__note">Платья, костюмы, обувь и аксессуары для фотосессий — от 500 руб. за предмет.</span>
-          </li>
-          <li class="category-links__item">
-            <span class="category-links__link">Реквизит для предметной съёмки</span>
-            <span class="category-links__note">Подставки, фоны и декор для съёмки товаров — 300 руб./час.</span>
-          </li>
-          <li class="category-links__item">
-            <span class="category-links__link">Фон бумажный / тканевый</span>
-            <span class="category-links__note">Замена и установка фона нужного цвета — 400 руб.</span>
-          </li>
-          <li class="category-links__item">
-            <span class="category-links__link">Хранение вещей</span>
-            <span class="category-links__note">Рейлы и камера хранения для чемоданов и коробок — от 200 руб./сутки.</span>
-          </li>
-          <li class="category-links__item">
-            <span class="category-links__link">Помощник на съёмке</span>
-            <span class="category-links__note">Перенос оборудования и организация процесса — 800 руб./час.</span>
-          </li>
-        </ul>
-      </section>
     </div>
   </main>
 

@@ -1031,3 +1031,74 @@ a:focus-visible {
     transform: none;
   }
 }
+
+/* ===============================
+   6. Компоненты КР №4: счётчик корзины, пустое состояние, корзина
+=============================== */
+
+/* Счётчик корзины в пункте меню */
+.cart-count {
+  display: inline-block;
+  min-width: 20px;
+  padding: 1px 6px;
+  margin-left: 4px;
+  color: var(--color-white);
+  background-color: var(--color-danger);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Пустое состояние каталога и корзины */
+.catalog-empty {
+  max-width: 480px;
+  margin-top: var(--space-lg);
+  margin-left: auto;
+  margin-right: auto;
+  padding: var(--space-lg);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+.catalog-empty__title {
+  margin: 0 0 var(--space-sm);
+  font-size: 20px;
+}
+
+.catalog-empty__text {
+  margin: 0 0 var(--space-md);
+  color: var(--color-muted);
+}
+
+/* Строка корзины */
+.cart-item {
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.cart-item__title {
+  margin: 0 0 var(--space-xs);
+  font-size: 18px;
+}
+
+.cart-item__price {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-muted);
+}
+
+.cart-item__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.cart-total {
+  margin: var(--space-lg) 0;
+  font-size: 20px;
+  font-weight: bold;
+}
