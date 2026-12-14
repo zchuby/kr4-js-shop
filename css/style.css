@@ -1,0 +1,1033 @@
+/*
+  Стили учебного проекта kr1-html-css-shop.
+  Практическое занятие №4: CSS-архитектура, переменные и состояния.
+  Проект: многостраничный сайт фотостудии «Ракурс».
+*/
+
+/* Плавная прокрутка к якорям (практическое занятие №5) */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ===============================
+   1. Переменные проекта
+=============================== */
+:root {
+  /* Основные цвета проекта */
+  --color-bg: #ffffff;
+  --color-text: #222222;
+  --color-muted: #666666;
+  --color-primary: #1c1c1c;
+  --color-primary-dark: #000000;
+  --color-border: #dddddd;
+  --color-surface: #f7f7f7;
+  --color-surface-accent: #f2f2f2;
+  --color-danger: #9a001b;
+  --color-success: #0d6b25;
+  --color-success-bg: #eefaf0;
+  --color-white: #ffffff;
+
+  /* Отступы */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Скругления */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Размеры */
+  --container-width: 1100px;
+}
+
+/* ===============================
+   2. Базовые стили
+=============================== */
+
+/* padding и border входят в заданную ширину элемента */
+* {
+  box-sizing: border-box;
+}
+
+/* убираем стандартный отступ браузера вокруг страницы */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Ссылка «Перейти к содержимому»: скрыта до фокуса с клавиатуры (доступность, КР-3) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  z-index: 100;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: var(--space-sm);
+  top: var(--space-sm);
+  position: fixed;
+}
+
+/* ===============================
+   3. Общие элементы интерфейса
+=============================== */
+
+/* Базовое оформление ссылок и их состояний */
+a {
+  color: var(--color-primary);
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Кнопки */
+.button {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.button:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* Нажатая кнопка: лёгкое смещение вниз */
+.button:active {
+  background-color: var(--color-primary-dark);
+  transform: translateY(1px);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Второстепенный вариант кнопки: прозрачный фон с обводкой */
+.button--secondary {
+  color: var(--color-primary);
+  background-color: transparent;
+  border: 1px solid var(--color-primary);
+}
+
+.button--secondary:hover {
+  color: var(--color-white);
+  background-color: var(--color-primary);
+}
+
+.button--secondary:active {
+  color: var(--color-white);
+  background-color: var(--color-primary-dark);
+}
+
+.button:disabled,
+.button--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===============================
+   4. Компоненты страницы
+=============================== */
+
+/* Шапка с sticky-меню */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-md) 20px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.site-header__logo {
+  font-weight: bold;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+/* Меню: Flexbox */
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.site-nav__link:hover {
+  text-decoration: underline;
+}
+
+.site-nav__link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Активный пункт меню */
+.site-nav__link--active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* Основной контент */
+.page-main {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-lg) 20px;
+}
+
+.page-title {
+  margin: 0 0 var(--space-md);
+  font-size: 28px;
+}
+
+.page-lead {
+  margin-top: 0;
+  color: var(--color-muted);
+}
+
+.section {
+  margin-bottom: var(--space-xl);
+}
+
+.section__title {
+  margin-top: 0;
+}
+
+/* Хлебные крошки (самостоятельная доработка) */
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-md);
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.breadcrumbs__item--current {
+  color: var(--color-text);
+}
+
+/* Hero-блок */
+.hero {
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-xl);
+  padding: var(--space-xl) var(--space-lg);
+  background-color: var(--color-surface-accent);
+  border-radius: var(--radius-lg);
+}
+
+.hero__title {
+  margin: 0 0 var(--space-md);
+  font-size: 32px;
+}
+
+.hero__text {
+  margin: 0 0 var(--space-lg);
+  max-width: 600px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* Список преимуществ */
+.advantages {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.advantages li {
+  margin-bottom: var(--space-sm);
+}
+
+/* Сетка карточек: CSS Grid */
+.product-card__link,
+.product-card .button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+/* Карточка товара: relative для бейджа */
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* Наведение: подсветка рамки, тень и лёгкий подъём карточки */
+.product-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Фокус с клавиатуры на любом элементе карточки: та же подсветка без сдвига */
+.product-card:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* Варианты карточки через БЭМ-модификаторы */
+/* Хит продаж: синяя рамка */
+.product-card--hit {
+  border-color: var(--color-primary);
+}
+
+/* Выделенная карточка: акцентная заливка фона */
+.product-card--featured {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface-accent);
+}
+
+/* Нет в наличии: приглушённая карточка.
+   Полупрозрачность всей карточки занижала контраст текста (КР-3),
+   поэтому приглушаем только изображение и рамку. */
+.product-card--out-of-stock {
+  border-style: dashed;
+}
+
+.product-card--out-of-stock .product-card__image {
+  filter: grayscale(70%);
+  opacity: 0.8;
+}
+
+.product-card--out-of-stock .product-card__price {
+  color: var(--color-text);
+}
+
+/* Бейдж: строкой над названием, чтобы не перекрывать заголовок */
+.product-card__badge {
+  align-self: flex-start;
+  padding: var(--space-xs) 10px;
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+.product-card--discount .product-card__badge {
+  background-color: var(--color-danger);
+}
+
+.product-card--new .product-card__badge {
+  background-color: var(--color-success);
+}
+
+/* Прямые модификаторы бейджа: работают и вне карточки товара */
+.product-card__badge--discount {
+  background-color: var(--color-danger);
+}
+
+.product-card__badge--new {
+  background-color: var(--color-success);
+}
+
+.product-card__image {
+  width: 100%;
+  margin-bottom: var(--space-sm);
+  border-radius: var(--radius-sm);
+}
+
+.product-card__title {
+  margin: 0 0 var(--space-sm);
+  font-size: 18px;
+}
+
+.product-card__description {
+  margin: 0 0 var(--space-sm);
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.product-card__price {
+  margin: 0 0 var(--space-md);
+  font-weight: bold;
+}
+
+.product-card__link {
+  font-weight: bold;
+}
+
+.product-card__link:hover {
+  text-decoration: underline;
+}
+
+.product-card__link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Категория в карточке: мелкая подпись над названием */
+.product-card__category {
+  margin: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+.product-card__category a {
+  color: var(--color-muted);
+}
+
+.product-card__category a:hover {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* Зачёркнутая старая цена у карточки со скидкой */
+.product-card__old-price {
+  font-weight: normal;
+  font-size: 14px;
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+/* Действия в карточке: ссылка «Подробнее» и кнопка «Заказать» */
+.product-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: auto;
+}
+
+.product-card__button {
+  font-size: 14px;
+}
+
+/* Каталог: фильтры + товары на Grid */
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-areas: "filters products";
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.catalog-products {
+  grid-area: products;
+}
+
+/* Фильтры: sticky */
+.catalog-filters {
+  grid-area: filters;
+  position: sticky;
+  top: 80px;
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.catalog-filters__title {
+  font-size: 18px;
+  margin-bottom: var(--space-md);
+}
+
+.filters__group {
+  border: none;
+  margin: 0 0 var(--space-md);
+  padding: 0;
+}
+
+.filters__group legend {
+  font-weight: bold;
+  margin-bottom: var(--space-sm);
+  padding: 0;
+}
+
+.filters__option {
+  display: block;
+  margin-bottom: var(--space-sm);
+  font-size: 14px;
+}
+
+.filters__input {
+  width: 100%;
+  padding: var(--space-sm) 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+
+.filters__note {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* Ссылки на категории (страница category.html) */
+.category-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-links__item {
+  padding: var(--space-md);
+  margin-bottom: var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease;
+}
+
+.category-links__item:hover {
+  border-color: var(--color-primary);
+}
+
+.category-links__link {
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.category-links__link:hover {
+  text-decoration: underline;
+}
+
+.category-links__note {
+  display: block;
+  margin-top: var(--space-xs);
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* Страница товара: Flex */
+.product {
+  display: flex;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.product__gallery {
+  flex: 0 0 400px;
+}
+
+.product__image {
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+/* Миниатюры галереи товара */
+.product__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product__thumb {
+  display: block;
+  padding: var(--space-xs);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease;
+}
+
+.product__thumb:hover {
+  border-color: var(--color-primary);
+}
+
+/* Строка меты товара: бейдж, артикул, наличие */
+.product__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  margin: 0 0 var(--space-sm);
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.product__stock--in {
+  color: var(--color-success);
+  font-weight: bold;
+}
+
+/* Список особенностей товара */
+.product__features {
+  margin: 0 0 var(--space-lg);
+  padding-left: 20px;
+  color: var(--color-muted);
+}
+
+.product__features li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Выбор размера: группа радиокнопок */
+.product__options {
+  margin: 0 0 var(--space-lg);
+}
+
+.product__option-group {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.product__option-group legend {
+  font-weight: bold;
+  padding: 0;
+  margin-bottom: var(--space-sm);
+}
+
+.product__option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-right: var(--space-md);
+  margin-bottom: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.product__option:hover {
+  border-color: var(--color-primary);
+}
+
+.product__option input {
+  margin: 0;
+}
+
+.product__option:focus-within {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.product__info h1 {
+  margin: 0 0 var(--space-sm);
+  font-size: 26px;
+}
+
+.product__price {
+  margin: 0 0 var(--space-md);
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.product__description {
+  margin: 0 0 var(--space-lg);
+}
+
+.product__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.product__note {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* Таблица характеристик */
+.specs {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.specs caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 18px;
+  padding-bottom: var(--space-md);
+}
+
+.specs th,
+.specs td {
+  padding: 10px 12px;
+  text-align: left;
+  border: 1px solid var(--color-border);
+}
+
+.specs thead th {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.specs tbody th {
+  font-weight: normal;
+  text-align: left;
+}
+
+.specs tbody tr:hover {
+  background-color: var(--color-surface-accent);
+}
+
+/* Отзывы (самостоятельная доработка) */
+.review {
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.review__title {
+  margin: 0 0 var(--space-sm);
+  font-size: 16px;
+}
+
+.review__text {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Контакты: две колонки на Grid */
+.contacts-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.contacts__list {
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+  list-style: none;
+}
+
+.contacts__item {
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.contacts__item-title {
+  margin: 0 0 var(--space-sm);
+  font-size: 16px;
+}
+
+.contacts__item-text {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* FAQ (самостоятельная доработка) */
+.faq__item {
+  margin-bottom: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.faq__item summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.faq__item summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.faq__item p {
+  margin: var(--space-sm) 0 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.contacts__note {
+  margin-top: var(--space-lg);
+}
+
+
+/* Кнопка «Наверх»: fixed (самостоятельная доработка) */
+.to-top {
+  position: fixed;
+  right: var(--space-lg);
+  bottom: var(--space-lg);
+  z-index: 50;
+  padding: 10px 14px;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  cursor: pointer;
+}
+
+.to-top:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.to-top:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Подвал */
+.site-footer {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.site-footer__inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-lg) 20px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.site-footer__copyright {
+  margin: 0 0 var(--space-sm);
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin: 0 0 var(--space-sm);
+  padding: 0;
+  list-style: none;
+}
+
+/* ===============================
+   5. Форма и модальное окно
+=============================== */
+
+.order-form__field {
+  margin-bottom: var(--space-md);
+}
+
+.order-form__label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-weight: bold;
+}
+
+.order-form__input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cccccc;
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+
+.order-form__input:hover {
+  border-color: var(--color-primary);
+}
+
+.order-form__input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.order-form__field--checkbox .order-form__label {
+  font-weight: normal;
+}
+
+.order-form__field--checkbox input {
+  width: auto;
+  margin-right: var(--space-sm);
+}
+
+.order-form small {
+  display: block;
+  margin-top: var(--space-xs);
+  color: var(--color-muted);
+}
+
+.order-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: var(--space-lg);
+}
+
+.order-form__actions button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.order-form__actions button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Подсветка ошибок: aria-invalid добавляет JavaScript */
+[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+/* Тексты ошибок формы: показывает JavaScript при aria-invalid */
+.order-form__error {
+  display: block;
+  margin-top: var(--space-xs);
+  color: var(--color-danger);
+}
+
+/* Подсказка про обязательные поля в начале формы */
+.order-form__hint {
+  margin: 0 0 var(--space-md);
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* Модальное окно */
+.order-dialog {
+  width: min(100% - 32px, 480px);
+  padding: var(--space-lg);
+  border: none;
+  border-radius: var(--radius-lg);
+  z-index: 100;
+}
+
+.order-dialog__title {
+  margin-top: 0;
+}
+
+/* Выбранный товар в модальном окне быстрого заказа */
+.order-dialog__product {
+  margin: 0 0 var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  font-weight: bold;
+}
+
+.order-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Сообщение об успешной отправке */
+.success-message {
+  max-width: 560px;
+  margin: var(--space-lg) 0;
+  padding: var(--space-md);
+  border-left: 4px solid var(--color-success);
+  background-color: var(--color-success-bg);
+}
+
+/* ===============================
+   Адаптивность
+=============================== */
+@media (max-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .catalog-layout,
+  .contacts-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-filters {
+    position: static;
+  }
+
+  .product {
+    flex-direction: column;
+  }
+
+  .product__gallery {
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Подсветка раздела, к которому выполнен переход по якорю (практическое занятие №5) */
+:target {
+  outline: 2px dashed var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* Доступность: при отключённой анимации убираем сдвиги и плавные переходы */
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .button {
+    transition: none;
+    transform: none;
+  }
+}
