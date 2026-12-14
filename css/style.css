@@ -1026,7 +1026,8 @@ button.header-icon { cursor: pointer; font: inherit; }
 
 /* Чат с консультантом */
 .chat-toggle {
-  position: fixed; right: 20px; bottom: 20px; z-index: 70;
+  /* выше кнопки «Наверх», чтобы не наслаивались */
+  position: fixed; right: 20px; bottom: 84px; z-index: 70;
   width: 56px; height: 56px;
   border: none; border-radius: 50%;
   background-color: var(--accent); color: #fff;
@@ -1036,7 +1037,7 @@ button.header-icon { cursor: pointer; font: inherit; }
 }
 .chat-toggle:hover { transform: scale(1.08); }
 .chat-window {
-  position: fixed; right: 20px; bottom: 88px; z-index: 70;
+  position: fixed; right: 20px; bottom: 152px; z-index: 70;
   width: min(92vw - 40px, 340px);
   display: flex; flex-direction: column;
   border: 1px solid var(--border); border-radius: var(--radius);
