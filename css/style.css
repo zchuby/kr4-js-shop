@@ -1001,7 +1001,12 @@ body, .site-header, .product-card, .catalog-controls, .contact-channel,
 }
 .compare-bar span { font-weight: 600; }
 .compare-bar .button { padding: 6px 12px; font-size: 14px; }
-.compare-bar .button--secondary { color: var(--accent); }
+.compare-bar .button--secondary { color: #fff; border-color: #fff; }
+
+/* На телефоне плашка уходит вверх — иначе кнопка «Очистить» прячется под чат */
+@media (max-width: 640px) {
+  .compare-bar { bottom: 88px; max-width: calc(100vw - 24px); flex-wrap: wrap; justify-content: center; }
+}
 
 /* Модалка сравнения */
 .compare-dialog {
