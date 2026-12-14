@@ -2,19 +2,19 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="theme-color" content="#862633">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Блог «Модный приговор» от DECOTA: тренды, разборы образов, гиды по размерам и цветам.">
   <title>Модный приговор — блог DECOTA</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="theme-color" content="#862633">
   <script src="js/theme.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/cart.js" defer></script>
   <script src="js/size-modal.js" defer></script>
-  <script src="js/user.js" defer></script>
   <script src="js/validation.js" defer></script>
+  <script src="js/user.js" defer></script>
   <script src="js/notify.js" defer></script>
   <script src="js/compare.js" defer></script>
   <script src="js/chat.js" defer></script>
@@ -27,6 +27,16 @@
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html"><img class="logo-icon" src="logo.svg" alt="" width="28" height="28">DECOTA</a>
 
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li><a class="site-nav__link site-nav__link--active" href="blog.html">Блог</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+
       <div class="site-header__tools">
         <button class="theme-toggle" type="button" aria-label="Включить тёмную тему">🌙</button>
         <a class="header-icon header-icon--fav" href="catalog.html?favorites=1" aria-label="Избранное" title="Избранное">★ <span class="cart-count fav-count" hidden></span></a>
@@ -34,16 +44,6 @@
         <a class="header-user" href="profile.html">Войти</a>
         <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
       </div>
-
-      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <li><a class="site-nav__link site-nav__link--active" href="about.html">О нас</a></li>
-          <li><a class="site-nav__link site-nav__link--active" href="blog.html">Блог</a></li>
-          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-        </ul>
-      </nav>
     </div>
   </header>
 
@@ -54,51 +54,65 @@
         <li class="breadcrumbs__item--current">Модный приговор</li>
       </ul>
 
-      <h1 class="page-title">Модный приговор</h1>
-      <p class="page-lead">Наш блог о моде: тренды, разборы образов и честные вердикты.</p>
+      <div class="blog-head">
+        <p class="blog-head__kicker">Блог DECOTA</p>
+        <h1 class="blog-head__title">Модный приговор</h1>
+        <p class="blog-head__lead">Тренды, разборы образов и честные вердикты — без воды.</p>
+      </div>
 
       <ul class="blog-list">
-        <li class="blog-card">
-          <img src="images/products/p1.webp" alt="Тренд зимы 2027: пушистый кардиган как база гардероба">
-          <div>
-            <p class="blog-card__meta">14 декабря 2026 · 4 мин</p>
-            <h3>Тренд зимы 2027: пушистый кардиган как база гардероба</h3>
-            <p>Шерсть альпаки снова в топе. Разбираем, с чем носить пушистый кардиган: от джинсов до кожаной юбки. Плюс правило трёх цветов, чтобы образ не рассыпался.</p>
-            <a class="button button--secondary" href="#" rel="nofollow">Читать</a>
+        <li class="blog-card blog-card--featured">
+          <a class="blog-card__image-wrap" href="product.html?id=1">
+            <img src="images/products/p1.webp" alt="Тренд зимы 2027: пушистый кардиган как база гардероба">
+          </a>
+          <div class="blog-card__body">
+            <p class="blog-card__meta"><span class="blog-card__tag">Тренды</span>14 декабря 2026 · 4 мин</p>
+            <h2 class="blog-card__title">Тренд зимы 2027: пушистый кардиган как база гардероба</h2>
+            <p class="blog-card__excerpt">Шерсть альпаки снова в топе. Разбираем, с чем носить пушистый кардиган: от джинсов до кожаной юбки. Плюс правило трёх цветов, чтобы образ не рассыпался.</p>
+            <a class="blog-card__more" href="product.html?id=1">Читать <span aria-hidden="true">→</span></a>
           </div>
         </li>
+
         <li class="blog-card">
-          <img src="images/products/p3.webp" alt="Воротник-стойка: свитер, который стройнит">
-          <div>
-            <p class="blog-card__meta">7 декабря 2026 · 3 мин</p>
-            <h3>Воротник-стойка: свитер, который стройнит</h3>
-            <p>Высокая горловина вытягивает силуэт и заменяет шарф. Один такой свитер закрывает офис, прогулку и свидание — проверили на себе.</p>
-            <a class="button button--secondary" href="#" rel="nofollow">Читать</a>
+          <a class="blog-card__image-wrap" href="product.html?id=3">
+            <img src="images/products/p3.webp" alt="Воротник-стойка: свитер, который стройнит">
+          </a>
+          <div class="blog-card__body">
+            <p class="blog-card__meta"><span class="blog-card__tag">Разбор</span>7 декабря 2026 · 3 мин</p>
+            <h3 class="blog-card__title">Воротник-стойка: свитер, который стройнит</h3>
+            <p class="blog-card__excerpt">Высокая горловина вытягивает силуэт и заменяет шарф. Один такой свитер закрывает офис, прогулку и свидание — проверили на себе.</p>
+            <a class="blog-card__more" href="product.html?id=3">Читать <span aria-hidden="true">→</span></a>
           </div>
         </li>
+
         <li class="blog-card">
-          <img src="images/products/p8.webp" alt="Платье-капля: бордо вместо чёрного">
-          <div>
-            <p class="blog-card__meta">30 ноября 2026 · 5 мин</p>
-            <h3>Платье-капля: бордо вместо чёрного</h3>
-            <p>Почему винный цвет вытесняет total black этой зимой и с какой обувью его сочетать. И при чём тут Модный приговор — читайте внутри.</p>
-            <a class="button button--secondary" href="#" rel="nofollow">Читать</a>
+          <a class="blog-card__image-wrap" href="product.html?id=8">
+            <img src="images/products/p8.webp" alt="Платье-капля: бордо вместо чёрного">
+          </a>
+          <div class="blog-card__body">
+            <p class="blog-card__meta"><span class="blog-card__tag">Цвет</span>30 ноября 2026 · 5 мин</p>
+            <h3 class="blog-card__title">Платье-капля: бордо вместо чёрного</h3>
+            <p class="blog-card__excerpt">Почему винный цвет вытесняет total black этой зимой и с какой обувью его сочетать. И при чём тут Модный приговор — читайте внутри.</p>
+            <a class="blog-card__more" href="product.html?id=8">Читать <span aria-hidden="true">→</span></a>
           </div>
         </li>
+
         <li class="blog-card">
-          <img src="images/products/p10.webp" alt="Модный приговор: пять антипар полгода назад и сейчас">
-          <div>
-            <p class="blog-card__meta">23 ноября 2026 · 6 мин</p>
-            <h3>Модный приговор: пять антипар полгода назад и сейчас</h3>
-            <p>Строгий разбор пяти образов от наших подписчиц: что оправдано, что нет, и как один аксессуар меняет весь приговор.</p>
-            <a class="button button--secondary" href="#" rel="nofollow">Читать</a>
+          <a class="blog-card__image-wrap" href="product.html?id=10">
+            <img src="images/products/p10.webp" alt="Модный приговор: пять антипар полгода назад и сейчас">
+          </a>
+          <div class="blog-card__body">
+            <p class="blog-card__meta"><span class="blog-card__tag">Приговор</span>23 ноября 2026 · 6 мин</p>
+            <h3 class="blog-card__title">Модный приговор: пять антипар полгода назад и сейчас</h3>
+            <p class="blog-card__excerpt">Строгий разбор пяти образов от наших подписчиц: что оправдано, что нет, и как один аксессуар меняет весь приговор.</p>
+            <a class="blog-card__more" href="product.html?id=10">Читать <span aria-hidden="true">→</span></a>
           </div>
         </li>
       </ul>
     </div>
   </main>
 
-<footer class="site-footer">
+  <footer class="site-footer">
     <div class="site-footer__inner">
       <div class="footer-col footer-col--brand">
         <p class="footer-brand"><img class="logo-icon logo-icon--footer" src="logo.svg" alt="" width="28" height="28">DECOTA</p>
