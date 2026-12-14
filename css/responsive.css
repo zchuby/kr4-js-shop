@@ -13,6 +13,7 @@
 .site-header__toggle { display: inline-flex; }
 
 .site-nav { justify-content: center; }
+.site-nav__list { justify-content: center; }
 
 .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
 
@@ -34,6 +35,7 @@
 /* Мобильное меню: скрывается, когда работает JS (класс js-nav на <html>) */
 .js-nav .site-nav { display: none; }
 .js-nav .site-nav--open { display: block; }
+.js-nav .site-nav--open .site-nav__list { display: flex; flex-direction: column; align-items: stretch; }
 .js-nav .site-nav--open .site-nav__list { flex-direction: column; align-items: stretch; gap: 0; }
 .js-nav .site-nav--open .site-nav__link {
   display: block;

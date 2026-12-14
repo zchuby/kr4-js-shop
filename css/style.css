@@ -99,7 +99,9 @@ a { color: var(--accent); }
   text-decoration: none;
 }
 
-.site-nav {
+.site-nav { display: flex; }
+
+.site-nav__list {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 18px;
