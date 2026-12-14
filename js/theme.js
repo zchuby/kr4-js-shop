@@ -10,6 +10,7 @@
     if (button) {
       button.textContent = theme === 'dark' ? '☀️' : '🌙';
       button.setAttribute('aria-label', theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему');
+      button.setAttribute('aria-pressed', String(theme === 'dark'));
     }
   }
 

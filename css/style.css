@@ -340,12 +340,25 @@ a { color: var(--accent); }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background-color: var(--surface);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  /* Вылет карточки при наведении; фоны — для плавной смены темы */
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+              box-shadow 0.3s ease, border-color 0.45s ease,
+              background-color 0.45s ease, color 0.45s ease;
 }
 
 .product-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow);
+  transform: translateY(-10px) scale(1.02);
+  border-color: var(--accent);
+  box-shadow: 0 18px 38px rgba(23, 24, 28, 0.18);
+  z-index: 1;
+}
+
+.product-card__image { transition: transform 0.35s ease; }
+.product-card:hover .product-card__image { transform: scale(1.04); }
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card, .product-card__image { transition: none; }
+  .product-card:hover { transform: none; }
 }
 
 .product-card__image {
@@ -918,7 +931,7 @@ a { color: var(--accent); }
 /* ===== Фичи: анимации, marquee, чат, сравнение, уведомления ===== */
 
 /* Плавный переход темы */
-body, .site-header, .product-card, .catalog-controls, .contact-channel,
+body, .site-header, .catalog-controls, .contact-channel,
 .site-footer, .chat-window, .compare-dialog, .faq__item, .contacts__item {
   transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease;
 }
@@ -929,7 +942,7 @@ body, .site-header, .product-card, .catalog-controls, .contact-channel,
   to   { opacity: 1; transform: translateY(0); }
 }
 .product-card {
-  animation: cardSlideIn 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: cardSlideIn 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
 }
 .product-grid .product-card:nth-child(2) { animation-delay: 0.07s; }
 .product-grid .product-card:nth-child(3) { animation-delay: 0.14s; }

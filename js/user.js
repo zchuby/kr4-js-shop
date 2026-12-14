@@ -195,6 +195,7 @@ window.DecotaUser = (function () {
     logoutButton.type = 'button';
     logoutButton.className = 'button button--secondary';
     logoutButton.textContent = 'Выйти';
+    logoutButton.setAttribute('aria-label', 'Выйти из личного кабинета');
     logoutButton.addEventListener('click', () => {
       window.DecotaUser.logout();
       render();

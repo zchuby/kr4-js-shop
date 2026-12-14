@@ -116,6 +116,7 @@ window.DecotaCompare = (function () {
       btn.textContent = on ? '✓' : '⇄';
       btn.classList.toggle('product-card__compare--active', on);
       btn.setAttribute('aria-label', on ? 'Убрать из сравнения' : 'Добавить к сравнению');
+      btn.setAttribute('aria-pressed', String(on));
     });
   }
 

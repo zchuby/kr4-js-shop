@@ -170,6 +170,7 @@ window.RakursCart = (function () {
       remove.type = 'button';
       remove.className = 'button';
       remove.textContent = 'Удалить';
+      remove.setAttribute('aria-label', 'Удалить ' + product.title + ' из корзины');
       remove.addEventListener('click', () => {
         window.RakursCart.remove(item.id, item.size);
         render();
