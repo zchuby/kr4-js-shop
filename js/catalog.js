@@ -63,7 +63,8 @@
     image.classList.add('product-card__image');
     // Карточка грузит лёгкое 360px-превью; полный размер — в модалке товара.
     image.src = product.thumb || product.image;
-    image.alt = product.title + ' — ' + product.vendor;
+    image.alt = product.title + ' — фото товара DECOTA, категория «' +
+      (category ? category.title : product.category) + '», артикул ' + product.vendor;
     image.width = 360;
     image.height = 480;
     image.loading = 'lazy';

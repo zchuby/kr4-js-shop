@@ -94,7 +94,7 @@ window.DecotaCompare = (function () {
       html += '<div class="compare-row' + (ri === 0 ? ' compare-row--img' : '') + '"><div class="compare-row__name">' + row[0] + '</div>';
       list.forEach(function (p) {
         if (ri === 0) {
-          html += '<div><img class="compare-row__img" src="' + row[1](p) + '" alt="' + p.title + '"></div>';
+          html += '<div><img class="compare-row__img" src="' + row[1](p) + '" alt="Фото товара: ' + p.title + ' — карточка сравнения DECOTA"></div>';
         } else {
           html += '<div>' + row[1](p) + '</div>';
         }

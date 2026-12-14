@@ -26,7 +26,7 @@
 
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html"><img class="logo-icon" src="logo.svg" alt="Логотип DECOTA" width="28" height="28">DECOTA</a>
+      <a class="site-header__logo" href="index.html"><img class="logo-icon" src="logo.svg" alt="Логотип магазина женской одежды DECOTA — винная монограмма" width="28" height="28">DECOTA</a>
 
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
@@ -122,7 +122,7 @@
   <footer class="site-footer">
     <div class="site-footer__inner">
       <div class="footer-col footer-col--brand">
-        <p class="footer-brand"><img class="logo-icon logo-icon--footer" src="logo.svg" alt="Логотип DECOTA" width="28" height="28">DECOTA</p>
+        <p class="footer-brand"><img class="logo-icon logo-icon--footer" src="logo.svg" alt="Логотип магазина женской одежды DECOTA — винная монограмма" width="28" height="28">DECOTA</p>
         <p class="footer-tagline">Женская одежда, в которой хочется остаться. Кардиганы, свитеры, платья и топы из приятных материалов.</p>
       </div>
 
@@ -180,7 +180,7 @@
         const image = document.createElement('img');
         image.className = 'product-card__image';
         image.src = product.image;
-        image.alt = product.title;
+        image.alt = product.title + ' — хит продаж DECOTA, артикул ' + product.vendor;
         image.width = 516;
         image.height = 688;
         image.loading = 'lazy';

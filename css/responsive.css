@@ -28,7 +28,11 @@
 .size-picker { flex-wrap: wrap; }
 .product-page__actions { flex-wrap: wrap; }
 
-.site-footer__inner { grid-template-columns: 1fr; gap: 20px; }
+.site-footer__inner { grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* Бренд — по центру на всю ширину, Навигация и Контакты — в ряд */
+.footer-col--brand { grid-column: 1 / -1; text-align: center; }
+.footer-brand { justify-content: center; }
 
 .product-dialog__body { grid-template-columns: 1fr; }
 

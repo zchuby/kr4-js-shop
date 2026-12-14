@@ -117,7 +117,7 @@ window.RakursCart = (function () {
       const image = document.createElement('img');
       image.className = 'cart-item__image';
       image.src = product.image;
-      image.alt = product.title;
+      image.alt = 'Миниатюра товара: ' + product.title + ', размер ' + item.size;
       image.width = 96;
       image.height = 128;
       row.append(image);

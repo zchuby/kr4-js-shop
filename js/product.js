@@ -45,7 +45,8 @@
   const image = document.createElement('img');
   image.className = 'product-page__image';
   image.src = product.image;
-  image.alt = product.title + ' — ' + product.vendor;
+  image.alt = product.title + ' — большое фото товара DECOTA, размеры ' +
+    product.sizes.join(', ') + ', артикул ' + product.vendor;
   image.width = 516;
   image.height = 688;
   page.append(image);
@@ -217,7 +218,7 @@
       const img = document.createElement('img');
       img.className = 'product-card__image';
       img.src = p.thumb || p.image;
-      img.alt = p.title;
+      img.alt = p.title + ' — фото похожей модели DECOTA';
       img.width = 360;
       img.height = 480;
       img.loading = 'lazy';
