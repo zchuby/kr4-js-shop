@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="О нас — магазин женской одежды DECOTA: бренд, материалы, доставка, возврат и шоурум в Москве.">
+  <title>О нас — DECOTA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/modal.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">DECOTA</a>
+
+      <button class="theme-toggle" type="button" aria-label="Включить тёмную тему">🌙</button>
+
+      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link" href="cart.html">Корзина <span class="cart-count" hidden></span></a></li>
+          <li><a class="site-nav__link site-nav__link--active" href="about.html">О нас</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-main">
+      <ul class="breadcrumbs" aria-label="Хлебные крошки">
+        <li><a href="index.html">Главная</a></li>
+        <li class="breadcrumbs__item--current">О нас</li>
+      </ul>
+
+      <h1 class="page-title">О нас</h1>
+      <p class="page-lead">
+        DECOTA — магазин женской одежды для тех, кто ценит уютные материалы
+        и спокойные цвета.
+      </p>
+
+      <section class="section" id="brand">
+        <h2 class="section__title">О бренде</h2>
+        <p>
+          Мы начали с небольшой коллекции вязаных кардиганов и выросли в магазин
+          с семью категориями: кардиганы, свитеры, топы и корсеты, платья, юбки,
+          бомберы и костюмы. Каждая вещь — из приятных к телу материалов с шерстью
+          альпаки и вискозой, в базовых оттенках от молочного до шоколадного.
+        </p>
+        <p>
+          Наша идея проста: одежда, которую легко сочетать между собой. Купил
+          кардиган — к нему подходят и платье, и юбка, и топ из коллекции.
+        </p>
+      </section>
+
+      <section class="section" id="values">
+        <h2 class="section__title">Что для нас важно</h2>
+        <ul class="category-tiles">
+          <li>Материалы, приятные к телу</li>
+          <li>Посадка по фигуре XS–L</li>
+          <li>Спокойная базовая палитра</li>
+          <li>Честные цены без накруток</li>
+        </ul>
+      </section>
+
+      <section class="section" id="how">
+        <h2 class="section__title">Как мы работаем</h2>
+        <ul class="advantages">
+          <li>отправка в день заказа, если он оформлен до 16:00;</li>
+          <li>доставка по России 1–3 дня, примерка перед выкупом;</li>
+          <li>возврат в течение 14 дней без объяснений;</li>
+          <li>поддержка отвечает в Telegram и по телефону в рабочее время.</li>
+        </ul>
+      </section>
+
+      <section class="section" id="showroom">
+        <h2 class="section__title">Шоурум</h2>
+        <p>
+          Приходите примерить одежду вживую: Москва, Нижний Кисельный переулок, 5,
+          вход со двора, 2 этаж. Работаем Пн–Пт с 10:00 до 21:00, в субботу до 20:00,
+          в воскресенье с 11:00 до 19:00.
+        </p>
+        <a class="button" href="contacts.html">Как нас найти</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="footer-col footer-col--brand">
+        <p class="footer-brand">DECOTA</p>
+        <p class="footer-tagline">Женская одежда, в которой хочется остаться. Кардиганы, свитеры, платья и топы из приятных материалов.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Каталог</h2>
+        <ul class="footer-links">
+          <li><a href="catalog.html?category=cardigans">Кардиганы</a></li>
+          <li><a href="catalog.html?category=sweaters">Свитеры</a></li>
+          <li><a href="catalog.html?category=dresses">Платья</a></li>
+          <li><a href="catalog.html?category=tops">Топы и корсеты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Контакты</h2>
+        <address class="footer-address">
+          Москва, Нижний Кисельный пер., 5<br>
+          шоурум DECOTA, 2 этаж
+        </address>
+        <ul class="footer-links">
+          <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+          <li><a href="mailto:hello@decota.example">hello@decota.example</a></li>
+          <li><a href="#" rel="nofollow">Telegram @decota_shop</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Время работы</h2>
+        <ul class="footer-worktime">
+          <li><span>Пн — Пт</span><b>10:00 — 21:00</b></li>
+          <li><span>Суббота</span><b>10:00 — 20:00</b></li>
+          <li><span>Воскресенье</span><b>11:00 — 19:00</b></li>
+        </ul>
+        <p class="footer-note">Онлайн-заказы — круглосуточно</p>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>&copy; 2026 DECOTA — учебный проект. Чубий Зоя Витальевна, ЭФБО-07-25.</p>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Наверх">Наверх</button>
+</body>
+</html>
