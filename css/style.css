@@ -851,3 +851,34 @@ a { color: var(--accent); }
 
 /* «О нас»: воздух между секциями */
 .about-page .section { margin-bottom: 48px; }
+
+
+/* Каналы связи (как в КР-3) */
+.contact-channels { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.contact-channels--grid { display: grid; grid-template-columns: repeat(2, minmax(220px, max-content)); gap: 12px; }
+.contact-channel {
+  display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background-color: var(--surface); color: var(--text); text-decoration: none; font-weight: 600;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.contact-channel:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.contact-channel--time { cursor: default; }
+.contact-channel__icon { color: var(--muted); flex: none; }
+.contact-channel:hover .contact-channel__icon { color: var(--accent); }
+.contact-social-row { display: flex; align-items: center; gap: 6px; }
+
+/* Карта */
+.map-frame { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.map-frame iframe { display: block; border: 0; }
+.contacts__item h2 { display: flex; align-items: center; gap: 8px; }
+.loc-icon { color: var(--accent); flex: none; }
+
+/* Футер: иконки */
+.footer-links a, .footer-address { display: flex; align-items: center; gap: 8px; }
+.footer-ico { color: var(--muted); flex: none; }
+.footer-links a:hover .footer-ico { color: var(--accent); }
+.footer-social-row { display: flex; align-items: center; gap: 6px; }
+.footer-social-row__sep { color: var(--border); }
+
+@media (max-width: 560px) { .contact-channels--grid { grid-template-columns: 1fr; } }
