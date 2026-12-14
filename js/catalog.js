@@ -111,6 +111,15 @@
     }
     actions.append(toCart);
 
+    // Кнопка «⇄ Сравнить»: компактная, состояние подтянет compare.js.
+    const compare = document.createElement('button');
+    compare.type = 'button';
+    compare.className = 'product-card__compare';
+    compare.dataset.compareId = String(product.id);
+    compare.setAttribute('aria-label', 'Добавить к сравнению');
+    compare.textContent = '⇄';
+    actions.append(compare);
+
     card.append(actions);
     return card;
   }
@@ -174,6 +183,8 @@
     const cartButton = event.target.closest('[data-cart-id]');
     if (cartButton && window.RakursCart) {
       window.RakursCart.add(Number(cartButton.dataset.cartId));
+      const p = products.find((x) => x.id === Number(cartButton.dataset.cartId));
+      if (window.DecotaNotify) { window.DecotaNotify.success('В корзину', p ? p.title : 'Товар добавлен'); }
       return;
     }
     const detailsButton = event.target.closest('[data-product-id]');

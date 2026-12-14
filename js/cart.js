@@ -134,6 +134,7 @@ window.RakursCart = (function () {
       minus.addEventListener('click', () => {
         window.RakursCart.setQuantity(item.id, item.quantity - 1);
         render();
+        if (window.DecotaNotify) { window.DecotaNotify.info('Корзина', 'Количество обновлено'); }
       });
       const plus = document.createElement('button');
       plus.type = 'button';
@@ -151,6 +152,7 @@ window.RakursCart = (function () {
       remove.addEventListener('click', () => {
         window.RakursCart.remove(item.id);
         render();
+        if (window.DecotaNotify) { window.DecotaNotify.info('Корзина', 'Товар удалён'); }
       });
       controls.append(minus, plus, remove);
       info.append(controls);

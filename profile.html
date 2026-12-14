@@ -15,6 +15,9 @@
   <script src="js/user.js" defer></script>
   <script src="js/validation.js" defer></script>
   <script src="js/modal.js" defer></script>
+  <script src="js/notify.js" defer></script>
+  <script src="js/compare.js" defer></script>
+  <script src="js/chat.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -30,13 +33,16 @@
           <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
           <li><a class="site-nav__link" href="cart.html">Корзина</a></li>
           <li><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li><a class="site-nav__link" href="blog.html">Блог</a></li>
           <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
 
       <div class="site-header__tools">
-        <a class="header-user" href="profile.html">Войти</a>
         <button class="theme-toggle" type="button" aria-label="Включить тёмную тему">🌙</button>
+        <a class="header-icon header-icon--fav" href="profile.html" aria-label="Избранное" title="Избранное">★</a>
+        <a class="header-icon header-icon--cart" href="cart.html" aria-label="Корзина" title="Корзина">🛒 <span class="cart-count" hidden></span></a>
+        <a class="header-user" href="profile.html">Войти</a>
         <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
       </div>
     </div>
