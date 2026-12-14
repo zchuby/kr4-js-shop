@@ -7,6 +7,10 @@
   <title>Бронирование зала — Ракурс</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/modal.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -22,6 +26,7 @@
         <ul class="site-nav__list">
           <li><a class="site-nav__link" href="index.html">Главная</a></li>
           <li><a class="site-nav__link" href="catalog.html">Наши залы</a></li>
+          <li><a class="site-nav__link" href="cart.html">Корзина <span class="cart-count" hidden></span></a></li>
           <li><a class="site-nav__link site-nav__link--active" href="order.html">Бронирование</a></li>
           <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
@@ -41,6 +46,12 @@
         Заполните форму — администратор подтвердит бронь в течение 15 минут
         в рабочее время.
       </p>
+
+            <section class="section" id="order-summary" hidden aria-label="Состав заказа из корзины">
+        <h2>Ваш заказ из корзины</h2>
+        <ul id="order-summary-list"></ul>
+        <p class="cart-total" id="order-summary-total"></p>
+      </section>
 
       <form class="order-form" id="order-form" action="#" method="post" novalidate>
         <p class="order-form__hint">Поля, отмеченные <span aria-hidden="true">*</span>, обязательны для заполнения.</p>
