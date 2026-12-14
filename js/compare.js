@@ -14,7 +14,7 @@ window.DecotaCompare = (function () {
 
   function write(list) {
     localStorage.setItem(KEY, JSON.stringify(list));
-    renderBar();
+    updateBadge();
   }
 
   function toggle(id) {
@@ -40,15 +40,10 @@ window.DecotaCompare = (function () {
     return typeof products !== 'undefined' ? products.find(function (p) { return p.id === id; }) : null;
   }
 
-  var bar, dialog;
+  var dialog;
 
   function ensureDom() {
-    if (bar) { return; }
-    bar = document.createElement('div');
-    bar.className = 'compare-bar';
-    bar.hidden = true;
-    document.body.appendChild(bar);
-
+    if (dialog) { return; }
     dialog = document.createElement('dialog');
     dialog.className = 'compare-dialog';
     dialog.setAttribute('aria-label', 'Сравнение товаров');
@@ -56,26 +51,25 @@ window.DecotaCompare = (function () {
     dialog.addEventListener('click', function (e) { if (e.target === dialog) { dialog.close(); } });
   }
 
-  function renderBar() {
-    if (!bar) { return; }
-    var list = read();
-    bar.hidden = list.length === 0;
-    bar.textContent = '';
-    var label = document.createElement('span');
-    label.textContent = '⇄ Сравнение: ' + list.length;
-    bar.appendChild(label);
-    var open = document.createElement('button');
-    open.type = 'button';
-    open.className = 'button';
-    open.textContent = 'Сравнить';
-    open.addEventListener('click', openDialog);
-    bar.appendChild(open);
-    var clear = document.createElement('button');
-    clear.type = 'button';
-    clear.className = 'button button--secondary';
-    clear.textContent = 'Очистить';
-    clear.addEventListener('click', function () { write([]); });
-    bar.appendChild(clear);
+  // Бейдж ⇄ в шапке + открытие таблицы по клику.
+  function updateBadge() {
+    document.querySelectorAll('.cmp-count').forEach(function (badge) {
+      var count = read().length;
+      badge.textContent = count > 0 ? String(count) : '';
+      badge.hidden = count === 0;
+    });
+  }
+
+  function bindHeaderButton() {
+    document.querySelectorAll('.header-icon--compare').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (read().length === 0) {
+          if (window.DecotaNotify) { window.DecotaNotify.info('Сравнение', 'Отмечайте товары кнопкой ⇄ в каталоге'); }
+          return;
+        }
+        openDialog();
+      });
+    });
   }
 
   function openDialog() {
@@ -127,7 +121,8 @@ window.DecotaCompare = (function () {
 
   document.addEventListener('DOMContentLoaded', function () {
     ensureDom();
-    renderBar();
+    updateBadge();
+    bindHeaderButton();
     syncButtons();
   });
 
