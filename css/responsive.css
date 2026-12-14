@@ -10,7 +10,7 @@
 
 .site-header__tools { order: 3; flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; }
 
-.header-icon, .theme-toggle { width: 36px; height: 36px; min-width: 36px; font-size: 15px; }
+.header-icon, .theme-toggle { min-width: 36px; height: 36px; font-size: 15px; }
 
 .site-header__toggle { display: inline-flex; }
 
