@@ -54,11 +54,13 @@
 
     const image = document.createElement('img');
     image.classList.add('product-card__image');
-    image.src = product.image;
+    // Карточка грузит лёгкое 360px-превью; полный размер — в модалке товара.
+    image.src = product.thumb || product.image;
     image.alt = product.title + ' — ' + product.vendor;
-    image.width = 516;
-    image.height = 688;
+    image.width = 360;
+    image.height = 480;
     image.loading = 'lazy';
+    image.decoding = 'async';
     card.append(image);
 
     if (product.oldPrice > product.price) {
