@@ -43,16 +43,37 @@
 
 /* Мобильное меню: скрывается, когда работает JS (класс js-nav на <html>) */
 .js-nav .site-nav { display: none; }
-.js-nav .site-nav--open { display: block; }
-.js-nav .site-nav--open .site-nav__list { display: flex; flex-direction: column; align-items: stretch; }
-.js-nav .site-nav--open .site-nav__list { flex-direction: column; align-items: stretch; gap: 0; }
+
+/* Открытое меню — панель на всю ширину под шапкой */
+.js-nav .site-nav--open {
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding: 10px 20px 16px;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  animation: menuDrop 0.25s ease;
+}
+
+@keyframes menuDrop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.js-nav .site-nav--open .site-nav__list { display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
 .js-nav .site-nav--open .site-nav__link {
   display: block;
-  padding: 10px 4px;
+  padding: 12px 12px;
   border-bottom: none;
   border-radius: var(--radius-sm);
+  font-size: 16px;
 }
-.js-nav .site-nav--open .site-nav__link:hover { background-color: var(--bg-muted); text-decoration: none; }
+.js-nav .site-nav--open .site-nav__link:hover,
+.js-nav .site-nav--open .site-nav__link--active { background-color: var(--bg-muted); text-decoration: none; }
 
 /* ===== 640px+: планщшет ===== */
 @media (min-width: 640px) {

@@ -720,14 +720,50 @@ a { color: var(--accent); }
 
 .site-header__toggle {
   display: none;
-  min-height: 40px;
-  padding: 8px 14px;
+  position: relative;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   color: var(--text);
   background-color: transparent;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  font: inherit;
+  font-size: 0; /* текст «Меню» скрыт — рисуем иконку */
   cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.site-header__toggle:hover { border-color: var(--accent); }
+
+/* Полоски бургера: верхняя+нижняя через ::before и box-shadow, средняя — ::after */
+.site-header__toggle::before,
+.site-header__toggle::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 50%;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.site-header__toggle::before {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 0 currentColor, 0 12px 0 currentColor;
+}
+
+.site-header__toggle::after { transform: translateY(0); }
+
+/* Открытое меню — иконка превращается в крестик */
+.site-header__toggle[aria-expanded="true"]::before {
+  transform: translateY(0) rotate(45deg);
+  box-shadow: none;
+}
+
+.site-header__toggle[aria-expanded="true"]::after {
+  transform: translateY(0) rotate(-45deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
