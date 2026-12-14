@@ -99,7 +99,7 @@ a { color: var(--accent); }
   text-decoration: none;
 }
 
-.site-nav { display: flex; }
+.site-nav { display: flex; margin-right: auto; }
 
 .site-nav__list {
   display: flex;
