@@ -1060,6 +1060,8 @@ body, .site-header, .product-card, .catalog-controls, .contact-channel,
   padding: 12px 16px;
   background-color: var(--accent); color: #fff; font-weight: 700;
 }
+.chat-window[hidden] { display: none; }  /* без этого display:flex перебивает hidden */
+
 .chat__close {
   border: none; background: none; color: #fff;
   font-size: 20px; cursor: pointer;
