@@ -1,14 +1,34 @@
 // Корзина магазина DECOTA (КР №4): localStorage, количество, сумма.
+// Позиция корзины = товар + размер: один товар в разных размерах — разные строки.
 
 window.RakursCart = (function () {
   const STORAGE_KEY = 'decota-cart';
   const BADGE_SELECTOR = '.cart-count';
 
+  function find(id) {
+    return typeof products !== 'undefined' ? products.find((product) => product.id === id) : null;
+  }
+
   function read() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      if (!Array.isArray(parsed)) {
+        return [];
+      }
+      // Старые записи без размера мигрируем: берём первый размер товара.
+      return parsed
+        .map((item) => {
+          if (item && typeof item.id === 'number' && item.quantity > 0) {
+            if (item.size) {
+              return item;
+            }
+            const product = find(item.id);
+            return { id: item.id, size: product && product.sizes ? product.sizes[0] : 'S', quantity: item.quantity };
+          }
+          return null;
+        })
+        .filter(Boolean);
     } catch (error) {
       return [];
     }
@@ -19,10 +39,6 @@ window.RakursCart = (function () {
     updateBadge();
   }
 
-  function find(id) {
-    return products.find((product) => product.id === id);
-  }
-
   function updateBadge() {
     document.querySelectorAll(BADGE_SELECTOR).forEach((badge) => {
       const count = read().reduce((sum, item) => sum + item.quantity, 0);
@@ -31,27 +47,28 @@ window.RakursCart = (function () {
     });
   }
 
-  function add(id) {
+  function add(id, size) {
+    const currentSize = size || 'S';
     const items = read();
-    const existing = items.find((item) => item.id === id);
+    const existing = items.find((item) => item.id === id && item.size === currentSize);
     if (existing) {
       existing.quantity += 1;
     } else {
-      items.push({ id: id, quantity: 1 });
+      items.push({ id: id, size: currentSize, quantity: 1 });
     }
     write(items);
   }
 
-  function remove(id) {
-    write(read().filter((item) => item.id !== id));
+  function remove(id, size) {
+    write(read().filter((item) => !(item.id === id && item.size === size)));
   }
 
-  function setQuantity(id, quantity) {
+  function setQuantity(id, size, quantity) {
     if (quantity <= 0) {
-      remove(id);
+      remove(id, size);
       return;
     }
-    write(read().map((item) => (item.id === id ? { id: id, quantity: quantity } : item)));
+    write(read().map((item) => (item.id === id && item.size === size ? { id: id, size: size, quantity: quantity } : item)));
   }
 
   function clear() {
@@ -108,14 +125,18 @@ window.RakursCart = (function () {
       const info = document.createElement('div');
       info.className = 'cart-item__info';
 
+      // Название ведёт на страницу товара.
       const title = document.createElement('h3');
       title.className = 'cart-item__title';
-      title.textContent = product.title;
+      const titleLink = document.createElement('a');
+      titleLink.href = 'product.html?id=' + product.id;
+      titleLink.textContent = product.title;
+      title.append(titleLink);
       info.append(title);
 
       const vendor = document.createElement('p');
       vendor.className = 'cart-item__vendor';
-      vendor.textContent = 'арт. ' + product.vendor;
+      vendor.textContent = 'арт. ' + product.vendor + ' · размер ' + item.size;
       info.append(vendor);
 
       const price = document.createElement('p');
@@ -132,7 +153,7 @@ window.RakursCart = (function () {
       minus.textContent = '−';
       minus.setAttribute('aria-label', 'Убрать одну штуку');
       minus.addEventListener('click', () => {
-        window.RakursCart.setQuantity(item.id, item.quantity - 1);
+        window.RakursCart.setQuantity(item.id, item.size, item.quantity - 1);
         render();
         if (window.DecotaNotify) { window.DecotaNotify.info('Корзина', 'Количество обновлено'); }
       });
@@ -142,7 +163,7 @@ window.RakursCart = (function () {
       plus.textContent = '+';
       plus.setAttribute('aria-label', 'Добавить одну штуку');
       plus.addEventListener('click', () => {
-        window.RakursCart.setQuantity(item.id, item.quantity + 1);
+        window.RakursCart.setQuantity(item.id, item.size, item.quantity + 1);
         render();
       });
       const remove = document.createElement('button');
@@ -150,7 +171,7 @@ window.RakursCart = (function () {
       remove.className = 'button';
       remove.textContent = 'Удалить';
       remove.addEventListener('click', () => {
-        window.RakursCart.remove(item.id);
+        window.RakursCart.remove(item.id, item.size);
         render();
         if (window.DecotaNotify) { window.DecotaNotify.info('Корзина', 'Товар удалён'); }
       });

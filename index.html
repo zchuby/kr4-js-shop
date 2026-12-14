@@ -12,9 +12,9 @@
   <script src="js/theme.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/cart.js" defer></script>
+  <script src="js/size-modal.js" defer></script>
   <script src="js/catalog.js" defer></script>
   <script src="js/validation.js" defer></script>
-  <script src="js/modal.js" defer></script>
   <script src="js/user.js" defer></script>
   <script src="js/notify.js" defer></script>
   <script src="js/compare.js" defer></script>
@@ -41,7 +41,7 @@
 
       <div class="site-header__tools">
         <button class="theme-toggle" type="button" aria-label="Включить тёмную тему">🌙</button>
-        <a class="header-icon header-icon--fav" href="profile.html" aria-label="Избранное" title="Избранное">★</a>
+        <a class="header-icon header-icon--fav" href="catalog.html?favorites=1" aria-label="Избранное" title="Избранное">★ <span class="cart-count fav-count" hidden></span></a>
         <a class="header-icon header-icon--cart" href="cart.html" aria-label="Корзина" title="Корзина">🛒 <span class="cart-count" hidden></span></a>
         <a class="header-user" href="profile.html">Войти</a>
         <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
@@ -166,10 +166,6 @@
   </footer>
 
   <button class="to-top" type="button" aria-label="Наверх">Наверх</button>
-  <dialog class="product-dialog" id="product-dialog" aria-label="Карточка товара">
-    <button class="product-dialog__close" id="product-dialog-close" type="button" aria-label="Закрыть">×</button>
-    <div class="product-dialog__body" id="product-dialog-body"></div>
-  </dialog>
   <script>
     // Хиты на главной: первые 4 товара каталога.
     document.addEventListener('DOMContentLoaded', () => {
@@ -198,7 +194,10 @@
 
         const title = document.createElement('h3');
         title.className = 'product-card__title';
-        title.textContent = product.title;
+        const titleLink = document.createElement('a');
+        titleLink.href = 'product.html?id=' + product.id;
+        titleLink.textContent = product.title;
+        title.append(titleLink);
         card.append(title);
 
         const price = document.createElement('p');
@@ -208,8 +207,8 @@
 
         const link = document.createElement('a');
         link.className = 'button button--secondary';
-        link.href = 'catalog.html';
-        link.textContent = 'В каталоге';
+        link.href = 'product.html?id=' + product.id;
+        link.textContent = 'Подробнее';
         card.append(link);
         grid.append(card);
       });

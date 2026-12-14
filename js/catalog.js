@@ -12,7 +12,12 @@
     return; // на этой странице каталога нет
   }
 
-  const state = { query: '', category: 'all', sort: 'default' };
+  const state = {
+    query: '',
+    category: 'all',
+    sort: 'default',
+    favoritesOnly: new URLSearchParams(window.location.search).get('favorites') === '1'
+  };
 
   function getVisibleProducts() {
     const query = state.query.trim().toLowerCase();
@@ -21,7 +26,9 @@
       const haystack = (product.title + ' ' + product.vendor + ' ' + product.description).toLowerCase();
       const matchesQuery = haystack.includes(query);
       const matchesCategory = state.category === 'all' || product.category === state.category;
-      return matchesQuery && matchesCategory;
+      const matchesFavorites = !state.favoritesOnly ||
+        (typeof window.DecotaUser !== 'undefined' && window.DecotaUser.isFavorite(product.id));
+      return matchesQuery && matchesCategory && matchesFavorites;
     });
 
     if (state.sort === 'price-asc') {
@@ -77,7 +84,11 @@
 
     const title = document.createElement('h3');
     title.classList.add('product-card__title');
-    title.textContent = product.title;
+    // Заголовок ведёт на страницу товара.
+    const titleLink = document.createElement('a');
+    titleLink.href = 'product.html?id=' + product.id;
+    titleLink.textContent = product.title;
+    title.append(titleLink);
     card.append(title);
 
     const price = document.createElement('p');
@@ -94,11 +105,11 @@
     const actions = document.createElement('div');
     actions.classList.add('product-card__actions');
 
-    const details = document.createElement('button');
+    // «Подробнее» — ссылка на страницу товара.
+    const details = document.createElement('a');
     details.classList.add('button', 'button--secondary', 'product-card__button');
-    details.type = 'button';
+    details.href = 'product.html?id=' + product.id;
     details.textContent = 'Подробнее';
-    details.dataset.productId = String(product.id);
     actions.append(details);
 
     const toCart = document.createElement('button');
@@ -159,20 +170,32 @@
     });
   }
 
+  // Чекбокс «Только избранное» (включается и ссылкой ★ из шапки: ?favorites=1).
+  const favoritesCheckbox = document.getElementById('catalog-favorites');
+  if (favoritesCheckbox) {
+    favoritesCheckbox.checked = state.favoritesOnly;
+    favoritesCheckbox.addEventListener('change', () => {
+      state.favoritesOnly = favoritesCheckbox.checked;
+      render();
+    });
+  }
+
   const resetButton = document.getElementById('catalog-reset');
   if (resetButton) {
     resetButton.addEventListener('click', () => {
       state.query = '';
       state.category = 'all';
       state.sort = 'default';
+      state.favoritesOnly = false;
       if (searchInput) searchInput.value = '';
       if (categorySelect) categorySelect.value = 'all';
       if (sortSelect) sortSelect.value = 'default';
+      if (favoritesCheckbox) favoritesCheckbox.checked = false;
       render();
     });
   }
 
-  // Делегирование: избранное, «В корзину», «Подробнее» (модалка товара).
+  // Делегирование: избранное, «В корзину» (через выбор размера).
   grid.addEventListener('click', (event) => {
     const favButton = event.target.closest('[data-favorite-id]');
     if (favButton && window.DecotaUser) {
@@ -181,17 +204,16 @@
       return;
     }
     const cartButton = event.target.closest('[data-cart-id]');
-    if (cartButton && window.RakursCart) {
-      window.RakursCart.add(Number(cartButton.dataset.cartId));
-      const p = products.find((x) => x.id === Number(cartButton.dataset.cartId));
-      if (window.DecotaNotify) { window.DecotaNotify.success('В корзину', p ? p.title : 'Товар добавлен'); }
-      return;
-    }
-    const detailsButton = event.target.closest('[data-product-id]');
-    if (detailsButton && window.DecotaProductModal) {
-      window.DecotaProductModal.open(Number(detailsButton.dataset.productId));
+    if (cartButton && window.DecotaSizeModal) {
+      window.DecotaSizeModal.open(Number(cartButton.dataset.cartId));
     }
   });
 
-  render();
+  // Первый рендер — по DOMContentLoaded, когда user.js уже определил избранное
+  // (defer-скрипты исполняются до события, но в порядке подключения).
+  if (document.readyState === 'complete') {
+    render();
+  } else {
+    document.addEventListener('DOMContentLoaded', render);
+  }
 })();

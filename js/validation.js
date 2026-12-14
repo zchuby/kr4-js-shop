@@ -60,7 +60,7 @@
         const items = window.RakursCart.read().map((item) => {
           const product = products.find((p) => p.id === item.id);
           return product
-            ? { id: item.id, title: product.title, price: product.price, quantity: item.quantity }
+            ? { id: item.id, title: product.title, price: product.price, size: item.size, quantity: item.quantity }
             : null;
         }).filter(Boolean);
         const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);

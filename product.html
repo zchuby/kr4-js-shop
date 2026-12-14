@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="theme-color" content="#862633">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог магазина DECOTA: кардиганы, свитеры, топы, платья, юбки, бомберы и костюмы. Поиск, фильтр по категориям, сортировка по цене.">
+  <title>Товар — DECOTA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/size-modal.js" defer></script>
+  <script src="js/product.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/user.js" defer></script>
+  <script src="js/notify.js" defer></script>
+  <script src="js/compare.js" defer></script>
+  <script src="js/chat.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html"><img class="logo-icon" src="logo.svg" alt="" width="28" height="28">DECOTA</a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link" href="cart.html">Корзина</a></li>
+          <li><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li><a class="site-nav__link" href="blog.html">Блог</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__tools">
+        <button class="theme-toggle" type="button" aria-label="Включить тёмную тему">🌙</button>
+        <a class="header-icon header-icon--fav" href="catalog.html?favorites=1" aria-label="Избранное" title="Избранное">★ <span class="cart-count fav-count" hidden></span></a>
+        <a class="header-icon header-icon--cart" href="cart.html" aria-label="Корзина" title="Корзина">🛒 <span class="cart-count" hidden></span></a>
+        <a class="header-user" href="profile.html">Войти</a>
+        <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-main">
+      <ul class="breadcrumbs" aria-label="Хлебные крошки">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="catalog.html">Каталог</a></li>
+        <li class="breadcrumbs__item--current">Товар</li>
+      </ul>
+
+      <div id="product-root"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="footer-col footer-col--brand">
+        <p class="footer-brand"><img class="logo-icon logo-icon--footer" src="logo.svg" alt="" width="28" height="28">DECOTA</p>
+        <p class="footer-tagline">Женская одежда, в которой хочется остаться. Кардиганы, свитеры, платья и топы из приятных материалов.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Навигация</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="blog.html">Блог</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Контакты</h2>
+        <address class="footer-address">
+          <svg class="footer-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Москва, Нижний Кисельный пер., 5<br>
+          шоурум DECOTA, 2 этаж
+        </address>
+        <ul class="footer-links">
+          <li><a href="tel:+74951234567"><svg class="footer-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>+7 (495) 123-45-67</a></li>
+          <li><a href="mailto:hello@decota.example"><svg class="footer-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g transform="translate(3 3) scale(0.75)"><path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c1.6 0 3.1-.4 4.4-1.1l-1.3-1.6c-1 .5-2 .7-3.1.7-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8c0 1.6-.5 2.7-1.3 2.7-.7 0-1.2-.6-1.2-1.7V7.5h-2v1.1A4 4 0 0 0 12 7.5a4.5 4.5 0 1 0 4.5 4.5c0-.4 0-.7-.1-1 .5.5 1.2.8 2 .8 2 0 3.1-1.7 3.1-4.3C21.5 6 17.3 2 12 2zm0 12.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></g></svg>hello@decota.example</a></li>
+          <li class="footer-social-row"><a href="#" rel="nofollow"><svg class="footer-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21.9 4.6c.3-1.3-.9-2-2-1.6L2.7 9.7c-1.3.5-1.2 1.9-.2 2.3l4.4 1.4 1.7 5.2c.3.9 1.5 1.2 2.2.5l2.5-2.4 4.5 3.3c.8.6 2 .2 2.2-.8l3.9-14.6zM8.5 12.9l9.4-5.9c.4-.3.8.2.5.5l-7.7 7-.3 3-1.9-4.6z"/></svg>Telegram</a><span class="footer-social-row__sep">·</span><a href="#" rel="nofollow"><svg class="footer-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M13.1 17.6c-5.3 0-8.4-3.7-8.5-9.8h2.7c.1 4.5 2.1 6.4 3.7 6.8V7.8h2.5v3.9c1.6-.2 3.2-1.9 3.8-3.9h2.5c-.4 2.4-2.1 4.1-3.3 4.8 1.2.6 3.1 2.1 3.8 4.9h-2.8c-.6-1.8-2-3.2-4.1-3.4v3.4h-.3z"/></svg>ВКонтакте</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Время работы</h2>
+        <ul class="footer-worktime">
+          <li><span>Пн — Пт</span><b>10:00 — 21:00</b></li>
+          <li><span>Суббота</span><b>10:00 — 20:00</b></li>
+          <li><span>Воскресенье</span><b>11:00 — 19:00</b></li>
+        </ul>
+        <p class="footer-note">Онлайн-заказы — круглосуточно</p>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>&copy; 2026 — DECOTA. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Наверх">Наверх</button>
+  <script>
+    // Предвыбор категории из ссылки на главной (?category=...)
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const category = params.get('category');
+      const select = document.getElementById('catalog-category');
+      if (category && select) {
+        select.value = category;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  </script>
+</body>
+</html>

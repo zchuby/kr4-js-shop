@@ -66,6 +66,16 @@ window.DecotaUser = (function () {
     const list = getFavorites();
     const next = list.includes(id) ? list.filter((x) => x !== id) : list.concat(id);
     writeJson(FAVORITES_KEY, next);
+    updateFavoritesBadge();
+  }
+
+  // Бейдж ★ в шапке: количество товаров в избранном.
+  function updateFavoritesBadge() {
+    document.querySelectorAll('.fav-count').forEach((badge) => {
+      const count = getFavorites().length;
+      badge.textContent = count > 0 ? String(count) : '';
+      badge.hidden = count === 0;
+    });
   }
 
   // Ссылка «Войти / Имя» в шапке на всех страницах.
@@ -76,6 +86,7 @@ window.DecotaUser = (function () {
     }
     const user = getUser();
     link.textContent = user ? user.name.split(' ')[0] : 'Войти';
+    updateFavoritesBadge();
   }
 
   document.addEventListener('DOMContentLoaded', renderHeaderUser);
@@ -220,7 +231,8 @@ window.DecotaUser = (function () {
         list.className = 'order-card__items';
         order.items.forEach((item) => {
           const li = document.createElement('li');
-          li.textContent = item.title + ' — ' + item.quantity + ' × ' + item.price.toLocaleString('ru-RU') + ' ₽';
+          li.textContent = item.title + (item.size ? ' (размер ' + item.size + ')' : '') +
+            ' — ' + item.quantity + ' × ' + item.price.toLocaleString('ru-RU') + ' ₽';
           list.append(li);
         });
 
