@@ -799,3 +799,55 @@ a { color: var(--accent); }
 }
 
 .logo-icon--small { vertical-align: -3px; }
+
+
+/* FAQ на странице «О нас» */
+.faq__item {
+  margin-bottom: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+}
+
+.faq__item summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.faq__item summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.faq__item p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+
+/* Цитата-миссия на «О нас» */
+.mission {
+  margin: 0;
+  padding: 44px 40px;
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background-color: var(--bg-muted, var(--surface));
+}
+
+.mission__text {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-style: italic;
+  max-width: 60ch;
+}
+
+.mission__author {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* «О нас»: воздух между секциями */
+.about-page .section { margin-bottom: 48px; }
