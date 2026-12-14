@@ -1,10 +1,8 @@
-// Корзина (самостоятельная доработка КР №4).
-// Хранится в localStorage, считает сумму и количество, используется
-// на страницах каталога, корзины и в форме заявки.
+// Корзина магазина DECOTA (КР №4): localStorage, количество, сумма.
 
 window.RakursCart = (function () {
-  const STORAGE_KEY = 'rakurs-cart';
-  const CART_BADGE_SELECTOR = '.cart-count';
+  const STORAGE_KEY = 'decota-cart';
+  const BADGE_SELECTOR = '.cart-count';
 
   function read() {
     try {
@@ -26,7 +24,7 @@ window.RakursCart = (function () {
   }
 
   function updateBadge() {
-    document.querySelectorAll(CART_BADGE_SELECTOR).forEach((badge) => {
+    document.querySelectorAll(BADGE_SELECTOR).forEach((badge) => {
       const count = read().reduce((sum, item) => sum + item.quantity, 0);
       badge.textContent = count > 0 ? String(count) : '';
       badge.hidden = count === 0;
@@ -36,13 +34,11 @@ window.RakursCart = (function () {
   function add(id) {
     const items = read();
     const existing = items.find((item) => item.id === id);
-
     if (existing) {
       existing.quantity += 1;
     } else {
       items.push({ id: id, quantity: 1 });
     }
-
     write(items);
   }
 
@@ -51,15 +47,11 @@ window.RakursCart = (function () {
   }
 
   function setQuantity(id, quantity) {
-    let items = read();
-
     if (quantity <= 0) {
       remove(id);
       return;
     }
-
-    items = items.map((item) => (item.id === id ? { id: id, quantity: quantity } : item));
-    write(items);
+    write(read().map((item) => (item.id === id ? { id: id, quantity: quantity } : item)));
   }
 
   function clear() {
@@ -74,32 +66,24 @@ window.RakursCart = (function () {
   }
 
   function formatPrice(value) {
-    return value.toLocaleString('ru-RU') + ' руб.';
+    return value.toLocaleString('ru-RU') + ' ₽';
   }
 
   return {
-    read: read,
-    add: add,
-    remove: remove,
-    setQuantity: setQuantity,
-    clear: clear,
-    total: total,
-    find: find,
-    formatPrice: formatPrice,
-    updateBadge: updateBadge
+    read: read, add: add, remove: remove, setQuantity: setQuantity,
+    clear: clear, total: total, find: find, formatPrice: formatPrice, updateBadge: updateBadge
   };
 })();
 
-// Отрисовка страницы корзины: cart.html.
+// Отрисовка корзины на странице cart.html: состав + итог + синхронизация с формой.
 (function () {
   const container = document.getElementById('cart-items');
   if (!container) {
     return;
   }
-
   const totalElement = document.getElementById('cart-total');
   const emptyElement = document.getElementById('cart-empty');
-  const checkoutButton = document.getElementById('cart-checkout');
+  const checkout = document.getElementById('checkout-section');
 
   function render() {
     const items = window.RakursCart.read();
@@ -110,55 +94,68 @@ window.RakursCart = (function () {
       if (!product) {
         return;
       }
-
       const row = document.createElement('div');
-      row.classList.add('cart-item');
+      row.className = 'cart-item';
+
+      const image = document.createElement('img');
+      image.className = 'cart-item__image';
+      image.src = product.image;
+      image.alt = product.title;
+      image.width = 96;
+      image.height = 128;
+      row.append(image);
+
+      const info = document.createElement('div');
+      info.className = 'cart-item__info';
 
       const title = document.createElement('h3');
-      title.classList.add('cart-item__title');
+      title.className = 'cart-item__title';
       title.textContent = product.title;
-      row.append(title);
+      info.append(title);
+
+      const vendor = document.createElement('p');
+      vendor.className = 'cart-item__vendor';
+      vendor.textContent = 'арт. ' + product.vendor;
+      info.append(vendor);
 
       const price = document.createElement('p');
-      price.classList.add('cart-item__price');
-      price.textContent = window.RakursCart.formatPrice(product.price) + '/час × ' + item.quantity + ' ч = ' +
+      price.className = 'cart-item__price';
+      price.textContent = window.RakursCart.formatPrice(product.price) + ' × ' + item.quantity + ' шт = ' +
         window.RakursCart.formatPrice(product.price * item.quantity);
-      row.append(price);
+      info.append(price);
 
       const controls = document.createElement('div');
-      controls.classList.add('cart-item__controls');
-
+      controls.className = 'cart-item__controls';
       const minus = document.createElement('button');
-      minus.classList.add('button', 'button--secondary');
       minus.type = 'button';
-      minus.textContent = '−1 час';
+      minus.className = 'button button--secondary';
+      minus.textContent = '−';
+      minus.setAttribute('aria-label', 'Убрать одну штуку');
       minus.addEventListener('click', () => {
         window.RakursCart.setQuantity(item.id, item.quantity - 1);
         render();
       });
-      controls.append(minus);
-
       const plus = document.createElement('button');
-      plus.classList.add('button', 'button--secondary');
       plus.type = 'button';
-      plus.textContent = '+1 час';
+      plus.className = 'button button--secondary';
+      plus.textContent = '+';
+      plus.setAttribute('aria-label', 'Добавить одну штуку');
       plus.addEventListener('click', () => {
         window.RakursCart.setQuantity(item.id, item.quantity + 1);
         render();
       });
-      controls.append(plus);
-
       const remove = document.createElement('button');
-      remove.classList.add('button');
       remove.type = 'button';
-      remove.textContent = 'Убрать';
+      remove.className = 'button';
+      remove.textContent = 'Удалить';
       remove.addEventListener('click', () => {
         window.RakursCart.remove(item.id);
         render();
       });
-      controls.append(remove);
+      controls.append(minus, plus, remove);
+      info.append(controls);
 
-      row.append(controls);
+      row.append(info);
       container.append(row);
     });
 
@@ -166,19 +163,15 @@ window.RakursCart = (function () {
     if (emptyElement) {
       emptyElement.hidden = !isEmpty;
     }
-    if (checkoutButton) {
-      checkoutButton.hidden = isEmpty;
+    if (checkout) {
+      checkout.hidden = isEmpty;
     }
     if (totalElement) {
       totalElement.textContent = isEmpty ? '' : 'Итого: ' + window.RakursCart.formatPrice(window.RakursCart.total());
     }
   }
 
-  if (checkoutButton) {
-    checkoutButton.addEventListener('click', () => {
-      window.location.href = 'order.html';
-    });
-  }
+  document.addEventListener('cart:changed', render);
 
   render();
 })();

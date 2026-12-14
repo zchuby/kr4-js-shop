@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Корзина бронирования залов фотостудии «Ракурс»: выбор количества часов и расчёт суммы.">
-  <title>Корзина — Ракурс</title>
+  <meta name="description" content="Корзина и оформление заказа магазина DECOTA: состав заказа, сумма, доставка, контактные данные.">
+  <title>Корзина — DECOTA</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/cart.js" defer></script>
   <script src="js/validation.js" defer></script>
@@ -18,15 +19,17 @@
 
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">Ракурс</a>
+      <a class="site-header__logo" href="index.html">DECOTA</a>
+
+      <button class="theme-toggle" type="button" aria-label="Включить тёмную тему">🌙</button>
 
       <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
 
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li><a class="site-nav__link" href="catalog.html">Наши залы</a></li>
-          <li><a class="site-nav__link" href="about.html">О проекте</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link site-nav__link--active" href="cart.html">Корзина <span class="cart-count" hidden></span></a></li>
           <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
@@ -41,35 +44,139 @@
       </ul>
 
       <h1 class="page-title">Корзина</h1>
-      <p class="page-lead">Выбранные залы и количество часов аренды. Сумма пересчитывается сразу.</p>
+      <p class="page-lead">Проверьте состав заказа и заполните данные для доставки.</p>
 
-      <section class="section" aria-label="Состав корзины">
-        <div id="cart-items"></div>
+      <div id="cart-items" aria-live="polite"></div>
 
-        <div class="catalog-empty" id="cart-empty">
-          <h2 class="catalog-empty__title">Корзина пуста</h2>
-          <p class="catalog-empty__text">
-            Выберите зал в каталоге и нажмите «В корзину» — здесь появится
-            расчёт стоимости по часам.
-          </p>
-          <a class="button" href="catalog.html">Перейти к каталогу</a>
-        </div>
+      <div class="catalog-empty" id="cart-empty">
+        <h3 class="catalog-empty__title">Корзина пуста</h3>
+        <p class="catalog-empty__text">Выберите одежду в каталоге и нажмите «В корзину».</p>
+        <a class="button" href="catalog.html">Перейти в каталог</a>
+      </div>
 
+      <p class="success-message" id="success-message" role="status" aria-live="polite" hidden>
+        Заказ оформлен! Менеджер свяжется с вами для подтверждения доставки.
+      </p>
+
+      <section id="checkout-section" hidden aria-label="Оформление заказа">
         <p class="cart-total" id="cart-total"></p>
-        <p><button class="button" type="button" id="cart-checkout" hidden>Перейти к заявке</button></p>
+
+        <h2>Данные для доставки</h2>
+        <form class="order-form" id="order-form" action="#" method="post" novalidate>
+          <p class="order-form__hint">Поля, отмеченные <span aria-hidden="true">*</span>, обязательны.</p>
+
+          <div class="order-form__row">
+            <div class="order-form__field">
+              <label class="order-form__label" for="order-name">Имя и фамилия <span aria-hidden="true">*</span></label>
+              <input class="order-form__input" id="order-name" name="name" type="text"
+                     placeholder="Мария Иванова" minlength="2" autocomplete="name"
+                     aria-required="true" aria-describedby="order-name-error" required>
+              <small class="order-form__error" id="order-name-error" hidden>Укажите имя (минимум 2 символа).</small>
+            </div>
+
+            <div class="order-form__field">
+              <label class="order-form__label" for="order-phone">Телефон <span aria-hidden="true">*</span></label>
+              <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel"
+                     placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
+                     autocomplete="tel" aria-required="true" aria-describedby="order-phone-hint order-phone-error" required>
+              <small id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
+              <small class="order-form__error" id="order-phone-error" hidden>Телефон в формате +7 (900) 000-00-00.</small>
+            </div>
+          </div>
+
+          <div class="order-form__row">
+            <div class="order-form__field">
+              <label class="order-form__label" for="order-email">E-mail <span aria-hidden="true">*</span></label>
+              <input class="order-form__input" id="order-email" name="email" type="email"
+                     placeholder="example@mail.ru" autocomplete="email"
+                     aria-required="true" aria-describedby="order-email-error" required>
+              <small class="order-form__error" id="order-email-error" hidden>Укажите корректный e-mail.</small>
+            </div>
+
+            <div class="order-form__field">
+              <label class="order-form__label" for="order-city">Город <span aria-hidden="true">*</span></label>
+              <input class="order-form__input" id="order-city" name="city" type="text"
+                     placeholder="Москва" minlength="2" autocomplete="address-level2"
+                     aria-required="true" aria-describedby="order-city-error" required>
+              <small class="order-form__error" id="order-city-error" hidden>Укажите город доставки.</small>
+            </div>
+          </div>
+
+          <div class="order-form__field">
+            <label class="order-form__label" for="order-address">Адрес или пункт выдачи <span aria-hidden="true">*</span></label>
+            <input class="order-form__input" id="order-address" name="address" type="text"
+                   placeholder="ул. Примерная, 1, кв. 2" autocomplete="street-address"
+                   aria-required="true" aria-describedby="order-address-error" required>
+            <small class="order-form__error" id="order-address-error" hidden>Укажите адрес доставки.</small>
+          </div>
+
+          <div class="order-form__field">
+            <label class="order-form__label" for="order-comment">Комментарий</label>
+            <textarea class="order-form__input" id="order-comment" name="comment" rows="3"
+                      placeholder="Пожелания к заказу, удобное время звонка"></textarea>
+          </div>
+
+          <div class="order-form__field order-form__field--checkbox">
+            <label class="order-form__label">
+              <input id="order-agreement" name="agreement" type="checkbox"
+                     aria-required="true" aria-describedby="order-agreement-error" required>
+              Я согласен на обработку персональных данных <span aria-hidden="true">*</span>
+            </label>
+            <small class="order-form__error" id="order-agreement-error" hidden>Без согласия заказ не оформить.</small>
+          </div>
+
+          <div class="order-form__actions">
+            <button class="button" type="submit">Оформить заказ</button>
+            <button class="button button--secondary" type="reset">Очистить форму</button>
+          </div>
+        </form>
+
       </section>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <p class="site-footer__copyright">&copy; 2026 Учебный проект. Все права защищены.</p>
-      <ul class="site-footer__links">
-        <li><a href="index.html#advantages">Преимущества</a></li>
-        <li><a href="index.html#popular">Популярные залы</a></li>
-        <li><a href="contacts.html">Контакты</a></li>
-      </ul>
-      <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+      <div class="footer-col footer-col--brand">
+        <p class="footer-brand">DECOTA</p>
+        <p class="footer-tagline">Женская одежда, в которой хочется остаться. Кардиганы, свитеры, платья и топы из приятных материалов.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Каталог</h2>
+        <ul class="footer-links">
+          <li><a href="catalog.html?category=cardigans">Кардиганы</a></li>
+          <li><a href="catalog.html?category=sweaters">Свитеры</a></li>
+          <li><a href="catalog.html?category=dresses">Платья</a></li>
+          <li><a href="catalog.html?category=tops">Топы и корсеты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Контакты</h2>
+        <address class="footer-address">
+          Москва, Нижний Кисельный пер., 5<br>
+          шоурум DECOTA, 2 этаж
+        </address>
+        <ul class="footer-links">
+          <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+          <li><a href="mailto:hello@decota.example">hello@decota.example</a></li>
+          <li><a href="#" rel="nofollow">Telegram @decota_shop</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Время работы</h2>
+        <ul class="footer-worktime">
+          <li><span>Пн — Пт</span><b>10:00 — 21:00</b></li>
+          <li><span>Суббота</span><b>10:00 — 20:00</b></li>
+          <li><span>Воскресенье</span><b>11:00 — 19:00</b></li>
+        </ul>
+        <p class="footer-note">Онлайн-заказы — круглосуточно</p>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>&copy; 2026 DECOTA — учебный проект. Чубий Зоя Витальевна, ЭФБО-07-25.</p>
     </div>
   </footer>
 

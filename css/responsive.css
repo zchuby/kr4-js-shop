@@ -1,400 +1,71 @@
 /*
-  Адаптивные стили контрольной работы №3.
-  Проект: фотостудия «Ракурс» (основа — HTML/CSS-проект КР №1).
-  Подход: Mobile First — базовые стили описывают мобильный экран
-  (360px), а медиазапросы min-width включают планшетную и desktop-версии.
-  Файл подключается ПОСЛЕ style.css, поэтому переопределяет базовые стили.
+  Адаптив магазина DECOTA (КР №4): Mobile First, min-width.
+  Подключается ПОСЛЕ style.css и переопределяет базовые стили.
 */
 
-/* ===============================
-   0. Мобильная база (360px+)
-=============================== */
-
-/* Уменьшаем горизонтальные отступы контейнеров на узких экранах */
-.site-header__inner,
-.page-main,
-.site-footer__inner,
-.hero {
-  padding-left: 16px;
-  padding-right: 16px;
-}
-
-/* Hero-блок: компактнее на мобильном */
-.hero {
-  padding-top: var(--space-lg);
-  padding-bottom: var(--space-lg);
-}
-
-.hero__title {
-  font-size: 26px;
-}
-
-.hero__text {
-  font-size: 16px;
-}
-
-.page-title {
-  font-size: 24px;
-}
-
-/* Шапка: логотип и меню в столбик, меню центрируется */
+/* ===== Мобильная база ===== */
 .site-header__inner {
   flex-direction: column;
-  align-items: center;
-  row-gap: var(--space-sm);
-}
-
-.site-header__logo {
-  font-size: 18px;
-}
-
-.site-nav__list {
-  gap: var(--space-sm) var(--space-md);
-  font-size: 15px;
-}
-
-/* Сетка карточек: одна колонка на мобильном (Grid) */
-.product-grid {
-  grid-template-columns: 1fr;
-  gap: var(--space-md);
-}
-
-/* Страница товара: галерея над описанием */
-.product {
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.product__gallery {
-  flex-basis: auto;
-  max-width: 480px;
-}
-
-/* Каталог: фильтры над товарами (Grid-области в один столбец) */
-.catalog-layout {
-  grid-template-columns: 1fr;
-  grid-template-areas:
-    "filters"
-    "products";
-}
-
-/* Sticky-фильтр на мобильном не нужен — отключаем прилипание */
-.catalog-filters {
-  position: static;
-}
-
-/* Контакты: одна колонка */
-.contacts-layout {
-  grid-template-columns: 1fr;
-}
-
-/* Форма заявки: одна колонка, крупные поля для пальцев */
-.order-form__input {
-  min-height: 44px;
-  font-size: 16px; /* 16px не даёт iOS автоматически зумить поле */
-}
-
-.order-form__actions {
-  flex-direction: column;
   align-items: stretch;
 }
 
-.order-form__actions .button {
-  min-height: 44px;
-  text-align: center;
-}
+.site-header__toggle { display: inline-flex; }
 
-/* Таблица характеристик: карточное представление на мобильном.
-   thead не нужен — связи строк и колонок на телефоне не читаются;
-   каждая строка превращается в мини-карточку «параметр: значение». */
-.table-wrapper {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
+.site-nav { justify-content: center; }
 
-.specs--cards thead {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
+.product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
 
-.specs--cards,
-.specs--cards tbody,
-.specs--cards tr,
-.specs--cards th,
-.specs--cards td {
-  display: block;
-  width: 100%;
-}
+.about { grid-template-columns: 1fr; gap: 20px; }
 
-.specs--cards,
-.specs--cards tbody {
-  border-collapse: separate;
-}
+.contacts-layout { grid-template-columns: 1fr; }
 
-.specs--cards tr {
-  padding: var(--space-sm) var(--space-md);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  margin-bottom: var(--space-sm);
-}
+.site-footer__inner { grid-template-columns: 1fr 1fr; gap: 20px; }
 
-.specs--cards tbody th {
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--color-muted);
-  border: none;
-  padding: 0 0 var(--space-xs);
-}
+.product-dialog__body { grid-template-columns: 1fr; }
 
-.specs--cards td {
-  font-weight: bold;
-  border: none;
-  padding: 0;
-}
+.product-dialog__image { max-width: 320px; }
 
-/* Кнопка «Наверх» не должна перекрывать контент на узком экране */
-.to-top {
-  right: var(--space-md);
-  bottom: var(--space-md);
-  padding: 12px 16px;
-}
+.cart-item { flex-direction: column; }
+.cart-item__image { width: 140px; }
 
-/* ===============================
-   1. Мобильная навигация (доработка)
-=============================== */
+.order-form__row { flex-direction: column; gap: 0; }
 
-/* Кнопка меню видна только на мобильном экране (см. медиазапрос 768px) */
-.site-header__toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  min-height: 44px;
-  padding: var(--space-sm) var(--space-md);
-  color: var(--color-text);
-  background-color: transparent;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  font: inherit;
-  cursor: pointer;
-}
-
-.site-header__toggle:hover {
-  border-color: var(--color-primary);
-}
-
-.site-header__toggle:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
-}
-
-/* Скрытое меню: без JavaScript (.no-js) меню всегда видно —
-   прячем его только когда скрипт добавил html класс js-nav */
-.js-nav .site-nav {
-  display: none;
-}
-
-.js-nav .site-nav--open {
-  display: block;
-  width: 100%;
-}
-
-.js-nav .site-nav--open .site-nav__list {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-  padding-bottom: var(--space-sm);
-}
-
+/* Мобильное меню: скрывается, когда работает JS (класс js-nav на <html>) */
+.js-nav .site-nav { display: none; }
+.js-nav .site-nav--open { display: block; }
+.js-nav .site-nav--open .site-nav__list { flex-direction: column; align-items: stretch; gap: 0; }
 .js-nav .site-nav--open .site-nav__link {
   display: block;
-  padding: var(--space-sm) var(--space-xs);
+  padding: 10px 4px;
+  border-bottom: none;
   border-radius: var(--radius-sm);
 }
+.js-nav .site-nav--open .site-nav__link:hover { background-color: var(--bg-muted); text-decoration: none; }
 
-.js-nav .site-nav--open .site-nav__link:hover {
-  background-color: var(--color-surface-accent);
-  text-decoration: none;
-}
-
-/* ===============================
-   2. Планшет 640px+ (крупный телефон / планшет вертикально)
-=============================== */
+/* ===== 640px+: планщшет ===== */
 @media (min-width: 640px) {
-  /* Карточки — две колонки */
-  .product-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .hero__title {
-    font-size: 30px;
-  }
-
-  /* Кнопки формы снова в ряд */
-  .order-form__actions {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .order-form__actions .button {
-    min-height: 0;
-  }
-
-  /* Таблица характеристик: возвращаем табличный вид,
-     широкую таблицу скроллим внутри .table-wrapper */
-  .specs--cards,
-  .specs--cards tbody,
-  .specs--cards tr,
-  .specs--cards th,
-  .specs--cards td {
-    display: revert;
-    width: auto;
-  }
-
-  .specs--cards thead {
-    position: revert;
-    width: auto;
-    height: auto;
-    margin: 0;
-    overflow: visible;
-    clip: auto;
-  }
-
-  .specs--cards,
-  .specs--cards tbody {
-    border-collapse: collapse;
-  }
-
-  .specs--cards tr {
-    padding: 0;
-    border: none;
-    border-radius: 0;
-    margin-bottom: 0;
-  }
-
-  .specs--cards tbody th {
-    font-size: inherit;
-    text-transform: none;
-    letter-spacing: normal;
-    color: inherit;
-    border: 1px solid var(--color-border);
-    padding: 10px 12px;
-  }
-
-  .specs--cards td {
-    font-weight: normal;
-    border: 1px solid var(--color-border);
-    padding: 10px 12px;
-  }
+  .product-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .cart-item { flex-direction: row; }
+  .order-form__row { flex-direction: row; }
 }
 
-/* ===============================
-   3. Планшет 768px+ (горизонтально / небольшой laptop)
-=============================== */
+/* ===== 768px+: маленький desktop ===== */
 @media (min-width: 768px) {
-  .site-header__inner {
-    flex-direction: row;
-    align-items: baseline;
-    padding-left: 20px;
-    padding-right: 20px;
-  }
+  .site-header__inner { flex-direction: row; align-items: center; }
+  .site-header__toggle { display: none; }
 
-  /* Полноценное меню: кнопку-бургер убираем, меню всегда открыто */
-  .site-header__toggle {
-    display: none;
-  }
+  .js-nav .site-nav { display: flex; }
+  .js-nav .site-nav .site-nav__list { flex-direction: row; gap: 18px; }
+  .js-nav .site-nav .site-nav__link { display: inline; padding: 4px 2px; border-radius: 0; }
+  .js-nav .site-nav .site-nav__link:hover { background-color: transparent; }
 
-  .js-nav .site-nav {
-    display: block;
-  }
-
-  .js-nav .site-nav .site-nav__list {
-    flex-direction: row;
-    gap: var(--space-md);
-  }
-
-  .js-nav .site-nav .site-nav__link {
-    display: inline;
-    padding: 0;
-    border-radius: 0;
-  }
-
-  .hero {
-    padding: var(--space-xl) var(--space-lg);
-  }
-
-  .hero__title {
-    font-size: 32px;
-  }
-
-  .page-title {
-    font-size: 28px;
-  }
-
-  /* Каталог: фильтры снова сбоку (Grid) */
-  .catalog-layout {
-    grid-template-columns: 220px 1fr;
-    grid-template-areas: "filters products";
-  }
-
-  .catalog-filters {
-    position: sticky;
-    top: 80px;
-  }
-
-  /* Страница товара: галерея слева, описание справа */
-  .product {
-    flex-direction: row;
-  }
-
-  .product__gallery {
-    flex: 0 0 400px;
-  }
-
-  /* Контакты: две колонки */
-  .contacts-layout {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  /* Форма заявки: компактная двухколоночная раскладка
-     коротких полей (Flexbox-доработка) */
-  .order-form__row {
-    display: flex;
-    gap: var(--space-md);
-  }
-
-  .order-form__row .order-form__field {
-    flex: 1 1 220px;
-  }
-
-  .to-top {
-    right: var(--space-lg);
-    bottom: var(--space-lg);
-    padding: 10px 14px;
-  }
+  .product-grid { grid-template-columns: repeat(4, 1fr); }
+  .contacts-layout { grid-template-columns: 1fr 1fr; }
+  .site-footer__inner { grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 28px; }
+  .product-dialog__body { grid-template-columns: 300px 1fr; }
 }
 
-/* ===============================
-   4. Desktop 1024px+ и 1440px+
-=============================== */
+/* ===== 1024px+: широкий экран ===== */
 @media (min-width: 1024px) {
-  .product-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* Широкий экран: ограничиваем строку текста для читабельности */
-@media (min-width: 1440px) {
-  .hero__text {
-    max-width: 600px;
-  }
-
-  .product__description,
-  .page-lead {
-    max-width: 640px;
-  }
+  .product-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
 }

@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Фотостудия «Ракурс» — 15 залов в трёх локациях Москвы: циклорамы, большие окна, свет Profoto. Аренда от 1 часа, бронирование онлайн.">
-  <title>Ракурс — фотостудия в Москве, 15 залов в трёх локациях</title>
+  <meta name="description" content="DECOTA — магазин женской одежды: кардиганы, свитеры, платья, топы и костюмы. Каталог с поиском, корзина, доставка по России.">
+  <title>DECOTA — магазин женской одежды</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/cart.js" defer></script>
+  <script src="js/catalog.js" defer></script>
   <script src="js/validation.js" defer></script>
   <script src="js/modal.js" defer></script>
   <script src="js/main.js" defer></script>
@@ -18,15 +20,17 @@
 
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">Ракурс</a>
+      <a class="site-header__logo" href="index.html">DECOTA</a>
+
+      <button class="theme-toggle" type="button" aria-label="Включить тёмную тему">🌙</button>
 
       <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
 
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li><a class="site-nav__link site-nav__link--active" href="index.html">Главная</a></li>
-          <li><a class="site-nav__link" href="catalog.html">Наши залы</a></li>
-          <li><a class="site-nav__link" href="about.html">О проекте</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link" href="cart.html">Корзина <span class="cart-count" hidden></span></a></li>
           <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
@@ -34,103 +38,167 @@
   </header>
 
   <main id="main-content">
-    <section class="hero">
-      <h1 class="hero__title">Фотостудия «Ракурс»</h1>
-      <p class="hero__text">
-        15 залов в трёх локациях центра Москвы — от компактного Мини на 20 м²
-        до просторного Балдежа на 100 м². Для фото- и видеосъёмки: циклорамы,
-        блэкаут, большие окна и профессиональный свет Profoto. Аренда от 1 часа,
-        круглосуточный доступ на двух локациях.
-      </p>
-      <div class="hero__actions">
-        <a class="button" href="catalog.html">Выбрать зал</a>
-        <a class="button" href="order.html">Забронировать</a>
+    <!-- Экран 1: главный баннер -->
+    <section class="screen hero">
+      <div class="hero__inner">
+        <p class="hero__kicker">Новая коллекция FW 26/27</p>
+        <h1>Одежда, в которой хочется остаться</h1>
+        <p class="hero__text">
+          DECOTA — женская одежда из приятных материалов: пушистые кардиганы,
+          тёплые свитеры, платья и топы. Размеры XS–L, доставка по всей России.
+        </p>
+        <div class="hero__actions">
+          <a class="button" href="catalog.html">Смотреть каталог</a>
+          <a class="button button--secondary" href="contacts.html">Как заказать</a>
+        </div>
       </div>
     </section>
 
-    <div class="page-main">
-      <section class="section" id="advantages">
-        <h2 class="section__title">Почему к нам возвращаются</h2>
-
-        <ul class="advantages">
-          <li>15 залов в трёх локациях: Бауманская, Дмитровская, Преображенская площадь;</li>
-          <li>профессиональное оборудование Profoto, бумажные и тканевые фоны;</li>
-          <li>залы с циклорамой, блэкаутом и большими окнами с естественным светом;</li>
-          <li>гримёрные места для визажистов и прокат одежды для съёмок;</li>
-          <li>аренда от 1 часа, круглосуточный доступ на двух локациях;</li>
-          <li>бронирование онлайн или через администратора.</li>
+    <!-- Экран 2: категории и хиты -->
+    <section class="screen section" id="categories">
+      <div class="page-main">
+        <h2 class="section__title">Категории</h2>
+        <ul class="category-tiles">
+          <li><a href="catalog.html" data-category="cardigans">Кардиганы</a></li>
+          <li><a href="catalog.html" data-category="sweaters">Свитеры</a></li>
+          <li><a href="catalog.html" data-category="tops">Топы и корсеты</a></li>
+          <li><a href="catalog.html" data-category="dresses">Платья</a></li>
+          <li><a href="catalog.html" data-category="skirts">Юбки</a></li>
+          <li><a href="catalog.html" data-category="jackets">Бомберы</a></li>
+          <li><a href="catalog.html" data-category="suits">Костюмы</a></li>
         </ul>
-      </section>
 
-      <section class="section" id="popular">
-        <h2 class="section__title">Популярные залы</h2>
+        <h2 class="section__title">Хиты продаж</h2>
+        <div class="product-grid" id="home-hits" aria-label="Популярные товары"></div>
+      </div>
+    </section>
 
-        <div class="product-grid">
-          <article class="product-card product-card--hit product-card--featured">
-            <span class="product-card__badge product-card__badge--hit">Хит</span>
-            <p class="product-card__category"><a href="category.html">Преображенская площадь</a></p>
-            <picture>
-            <source type="image/webp" srcset="images/zal-vozduh-480.webp 480w, images/zal-vozduh-640.webp 640w, images/zal-vozduh-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-vozduh-640.jpg" srcset="images/zal-vozduh-480.jpg 480w, images/zal-vozduh-640.jpg 640w, images/zal-vozduh-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Воздух: светлый зал с антресолью и лестницей">
-          </picture>
-            <h3 class="product-card__title">Воздух</h3>
-            <p class="product-card__description">86 м², антресоль и лестница, большие окна. Самый популярный зал.</p>
-            <p class="product-card__price">от 3800 руб./час</p>
-            <div class="product-card__actions">
-              <a class="product-card__link" href="product.html">Подробнее</a>
-              <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-            </div>
-          </article>
-
-          <article class="product-card product-card--discount">
-            <span class="product-card__badge product-card__badge--discount">Скидка</span>
-            <p class="product-card__category"><a href="category.html">Преображенская площадь</a></p>
-            <picture>
-            <source type="image/webp" srcset="images/zal-baldezh-480.webp 480w, images/zal-baldezh-640.webp 640w, images/zal-baldezh-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-baldezh-640.jpg" srcset="images/zal-baldezh-480.jpg 480w, images/zal-baldezh-640.jpg 640w, images/zal-baldezh-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Балдеж: большой зал с циклорамой">
-          </picture>
-            <h3 class="product-card__title">Балдеж</h3>
-            <p class="product-card__description">100 м², циклорама, блэкаут 60%. Самый большой зал студии.</p>
-            <p class="product-card__price">от 2800 руб./час <span class="product-card__old-price">3200 руб./час</span></p>
-            <div class="product-card__actions">
-              <a class="product-card__link" href="product.html">Подробнее</a>
-              <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-            </div>
-          </article>
-
-          <article class="product-card product-card--new">
-            <span class="product-card__badge product-card__badge--new">Новинка</span>
-            <p class="product-card__category"><a href="category.html">Дмитровская</a></p>
-            <picture>
-            <source type="image/webp" srcset="images/zal-muza-480.webp 480w, images/zal-muza-640.webp 640w, images/zal-muza-960.webp 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw">
-            <img class="product-card__image" src="images/zal-muza-640.jpg" srcset="images/zal-muza-480.jpg 480w, images/zal-muza-640.jpg 640w, images/zal-muza-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="900" height="600" loading="lazy" alt="Зал Муза: новый зал с циклорамой">
-          </picture>
-            <h3 class="product-card__title">Муза</h3>
-            <p class="product-card__description">70 м², циклорама, полный блэкаут. Открыт в 2026 году.</p>
-            <p class="product-card__price">от 2400 руб./час</p>
-            <div class="product-card__actions">
-              <a class="product-card__link" href="product.html">Подробнее</a>
-              <a class="button button--secondary product-card__button" href="order.html">Забронировать</a>
-            </div>
-          </article>
+    <!-- Экран 3: о бренде -->
+    <section class="screen section section--muted" id="about">
+      <div class="page-main about">
+        <div class="about__text">
+          <h2 class="section__title">О бренде DECOTA</h2>
+          <p>
+            Мы шьём базовые и акцентные вещи, которые легко сочетаются между собой:
+            мягкие кардиганы из шерсти альпаки, свитеры, платья и костюмы.
+            Каждая модель доступна в базовых цветах — от молочного до шоколадного.
+          </p>
+          <ul class="advantages">
+            <li>составы с шерстью альпаки и вискозой — приятно к телу;</li>
+            <li>размеры XS–L с посадкой по фигуре;</li>
+            <li>отправка в день заказа, примерка перед выкупом;</li>
+            <li>возврат в течение 14 дней.</li>
+          </ul>
+          <a class="button" href="catalog.html">Перейти к покупкам</a>
         </div>
-      </section>
-
-    </div>
+        <div class="about__cards">
+          <div class="stat"><b>12</b><span>моделей в каталоге</span></div>
+          <div class="stat"><b>7</b><span>категорий одежды</span></div>
+          <div class="stat"><b>1–3</b><span>дня доставка по России</span></div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer" id="contacts">
+  <footer class="site-footer">
     <div class="site-footer__inner">
-      <p class="site-footer__copyright">&copy; 2026 Учебный проект. Все права защищены.</p>
-      <ul class="site-footer__links">
-        <li><a href="index.html#advantages">Преимущества</a></li>
-        <li><a href="index.html#popular">Популярные залы</a></li>
-        <li><a href="contacts.html">Контакты</a></li>
-      </ul>
-      <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+      <div class="footer-col footer-col--brand">
+        <p class="footer-brand">DECOTA</p>
+        <p class="footer-tagline">Женская одежда, в которой хочется остаться. Кардиганы, свитеры, платья и топы из приятных материалов.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Каталог</h2>
+        <ul class="footer-links">
+          <li><a href="catalog.html?category=cardigans">Кардиганы</a></li>
+          <li><a href="catalog.html?category=sweaters">Свитеры</a></li>
+          <li><a href="catalog.html?category=dresses">Платья</a></li>
+          <li><a href="catalog.html?category=tops">Топы и корсеты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Контакты</h2>
+        <address class="footer-address">
+          Москва, Нижний Кисельный пер., 5<br>
+          шоурум DECOTA, 2 этаж
+        </address>
+        <ul class="footer-links">
+          <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+          <li><a href="mailto:hello@decota.example">hello@decota.example</a></li>
+          <li><a href="#" rel="nofollow">Telegram @decota_shop</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Время работы</h2>
+        <ul class="footer-worktime">
+          <li><span>Пн — Пт</span><b>10:00 — 21:00</b></li>
+          <li><span>Суббота</span><b>10:00 — 20:00</b></li>
+          <li><span>Воскресенье</span><b>11:00 — 19:00</b></li>
+        </ul>
+        <p class="footer-note">Онлайн-заказы — круглосуточно</p>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>&copy; 2026 DECOTA — учебный проект. Чубий Зоя Витальевна, ЭФБО-07-25.</p>
     </div>
   </footer>
 
   <button class="to-top" type="button" aria-label="Наверх">Наверх</button>
+  <dialog class="product-dialog" id="product-dialog" aria-label="Карточка товара">
+    <button class="product-dialog__close" id="product-dialog-close" type="button" aria-label="Закрыть">×</button>
+    <div class="product-dialog__body" id="product-dialog-body"></div>
+  </dialog>
+  <script>
+    // Хиты на главной: первые 4 товара каталога.
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('home-hits');
+      if (!grid || typeof products === 'undefined') {
+        return;
+      }
+      products.slice(0, 4).forEach((product) => {
+        const card = document.createElement('article');
+        card.className = 'product-card';
+
+        const image = document.createElement('img');
+        image.className = 'product-card__image';
+        image.src = product.image;
+        image.alt = product.title;
+        image.width = 516;
+        image.height = 688;
+        image.loading = 'lazy';
+        card.append(image);
+
+        const cat = document.createElement('p');
+        cat.className = 'product-card__category';
+        const c = CATEGORIES.find((x) => x.id === product.category);
+        cat.textContent = c ? c.title : '';
+        card.append(cat);
+
+        const title = document.createElement('h3');
+        title.className = 'product-card__title';
+        title.textContent = product.title;
+        card.append(title);
+
+        const price = document.createElement('p');
+        price.className = 'product-card__price';
+        price.textContent = product.price.toLocaleString('ru-RU') + ' ₽';
+        card.append(price);
+
+        const link = document.createElement('a');
+        link.className = 'button button--secondary';
+        link.href = 'catalog.html';
+        link.textContent = 'В каталоге';
+        card.append(link);
+        grid.append(card);
+      });
+
+      // Плитки категорий ведут в каталог с предвыбранной категорией (через hash).
+      document.querySelectorAll('.category-tiles a[data-category]').forEach((a) => {
+        a.href = 'catalog.html?category=' + a.dataset.category;
+      });
+    });
+  </script>
 </body>
 </html>

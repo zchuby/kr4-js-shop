@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Каталог залов фотостудии «Ракурс»: поиск по названию, фильтр по локации и сортировка по цене. Карточки залов формируются скриптом.">
-  <title>Наши залы — Ракурс</title>
+  <meta name="description" content="Каталог магазина DECOTA: кардиганы, свитеры, топы, платья, юбки, бомберы и костюмы. Поиск, фильтр по категориям, сортировка по цене.">
+  <title>Каталог — DECOTA</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/cart.js" defer></script>
   <script src="js/catalog.js" defer></script>
@@ -19,15 +20,17 @@
 
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">Ракурс</a>
+      <a class="site-header__logo" href="index.html">DECOTA</a>
+
+      <button class="theme-toggle" type="button" aria-label="Включить тёмную тему">🌙</button>
 
       <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
 
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li><a class="site-nav__link site-nav__link--active" href="catalog.html">Наши залы</a></li>
-          <li><a class="site-nav__link" href="about.html">О проекте</a></li>
+          <li><a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link" href="cart.html">Корзина <span class="cart-count" hidden></span></a></li>
           <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
@@ -38,81 +41,123 @@
     <div class="page-main">
       <ul class="breadcrumbs" aria-label="Хлебные крошки">
         <li><a href="index.html">Главная</a></li>
-        <li class="breadcrumbs__item--current">Наши залы</li>
+        <li class="breadcrumbs__item--current">Каталог</li>
       </ul>
 
-      <h1 class="page-title">Наши залы</h1>
-      <p class="page-lead">Залы в трёх локациях Москвы. Цены указаны за час аренды.</p>
+      <h1 class="page-title">Каталог</h1>
+      <p class="page-lead">Женская одежда DECOTA: от пушистых кардиганов до юбок. Цены — с учётом скидки.</p>
 
-      <div class="catalog-layout">
-        <aside class="catalog-filters" aria-label="Поиск и фильтры залов">
-          <h2 class="catalog-filters__title">Поиск и фильтры</h2>
-          <form class="filters" action="#" method="get">
-            <fieldset class="filters__group">
-              <legend>Поиск по названию</legend>
-              <label class="filters__option visually-hidden" for="catalog-search">Название зала</label>
-              <input class="filters__input" id="catalog-search" name="search" type="search"
-                     placeholder="Например: циклорама" autocomplete="off">
-            </fieldset>
+      <div class="catalog-controls">
+        <label class="field">
+          <span class="field__label">Поиск</span>
+          <input class="filters__input" id="catalog-search" name="search" type="search"
+                 placeholder="Например: кардиган или бордо" autocomplete="off">
+        </label>
 
-            <fieldset class="filters__group">
-              <legend>Локация</legend>
-              <label class="filters__option visually-hidden" for="catalog-category">Локация</label>
-              <select class="filters__input" id="catalog-category" name="category">
-                <option value="all" selected>Все локации</option>
-                <option value="baumanskaya">Бауманская</option>
-                <option value="dmitrovskaya">Дмитровская</option>
-                <option value="preobrazhenskaya">Преображенская площадь</option>
-              </select>
-            </fieldset>
+        <label class="field">
+          <span class="field__label">Категория</span>
+          <select class="filters__input" id="catalog-category" name="category">
+            <option value="all" selected>Все категории</option>
+            <option value="cardigans">Кардиганы</option>
+            <option value="sweaters">Свитеры</option>
+            <option value="tops">Топы</option>
+            <option value="dresses">Платья</option>
+            <option value="skirts">Юбки</option>
+            <option value="jackets">Куртки</option>
+            <option value="suits">Костюмы</option>
+          </select>
+        </label>
 
-            <fieldset class="filters__group">
-              <legend>Сортировка</legend>
-              <label class="filters__option visually-hidden" for="catalog-sort">Сортировка</label>
-              <select class="filters__input" id="catalog-sort" name="sort">
-                <option value="default" selected>По умолчанию</option>
-                <option value="price-asc">Сначала дешевле</option>
-                <option value="price-desc">Сначала дороже</option>
-                <option value="title">По названию (А–Я)</option>
-              </select>
-            </fieldset>
+        <div class="field field--reset">
+          <span class="field__label">&nbsp;</span>
+          <button class="button button--secondary" type="button" id="catalog-reset">Сбросить</button>
+        </div>
 
-            <p class="filters__note">Поиск срабатывает при вводе, фильтр и сортировка — при выборе значения.</p>
-          </form>
-        </aside>
+        <label class="field">
+          <span class="field__label">Сортировка</span>
+          <select class="filters__input" id="catalog-sort" name="sort">
+            <option value="default" selected>По умолчанию</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+            <option value="title">По названию (А–Я)</option>
+          </select>
+        </label>
+      </div>
 
-        <section class="section catalog-products" aria-label="Список залов">
-          <h2 class="visually-hidden">Залы</h2>
-          <p class="filters__note" id="catalog-count" role="status" aria-live="polite">Найдено залов: 0</p>
+      <p class="filters__note" id="catalog-count" role="status" aria-live="polite">Найдено моделей: 0</p>
 
-          <div class="product-grid" data-catalog>
-          </div>
+      <div class="product-grid" data-catalog></div>
 
-          <div class="catalog-empty" id="catalog-empty" hidden>
-            <h3 class="catalog-empty__title">Ничего не нашлось</h3>
-            <p class="catalog-empty__text">
-              По вашему запросу залов нет. Попробуйте изменить название,
-              выбрать другую локацию или сбросить фильтры.
-            </p>
-            <button class="button" type="button" id="catalog-reset">Сбросить поиск и фильтры</button>
-          </div>
-        </section>
+      <div class="catalog-empty" id="catalog-empty" hidden>
+        <h3 class="catalog-empty__title">Ничего не нашлось</h3>
+        <p class="catalog-empty__text">
+          По вашему запросу моделей нет. Попробуйте другое название или категорию.
+        </p>
       </div>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <p class="site-footer__copyright">&copy; 2026 Учебный проект. Все права защищены.</p>
-      <ul class="site-footer__links">
-        <li><a href="index.html#advantages">Преимущества</a></li>
-        <li><a href="index.html#popular">Популярные залы</a></li>
-        <li><a href="contacts.html">Контакты</a></li>
-      </ul>
-      <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+      <div class="footer-col footer-col--brand">
+        <p class="footer-brand">DECOTA</p>
+        <p class="footer-tagline">Женская одежда, в которой хочется остаться. Кардиганы, свитеры, платья и топы из приятных материалов.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Каталог</h2>
+        <ul class="footer-links">
+          <li><a href="catalog.html?category=cardigans">Кардиганы</a></li>
+          <li><a href="catalog.html?category=sweaters">Свитеры</a></li>
+          <li><a href="catalog.html?category=dresses">Платья</a></li>
+          <li><a href="catalog.html?category=tops">Топы и корсеты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Контакты</h2>
+        <address class="footer-address">
+          Москва, Нижний Кисельный пер., 5<br>
+          шоурум DECOTA, 2 этаж
+        </address>
+        <ul class="footer-links">
+          <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+          <li><a href="mailto:hello@decota.example">hello@decota.example</a></li>
+          <li><a href="#" rel="nofollow">Telegram @decota_shop</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Время работы</h2>
+        <ul class="footer-worktime">
+          <li><span>Пн — Пт</span><b>10:00 — 21:00</b></li>
+          <li><span>Суббота</span><b>10:00 — 20:00</b></li>
+          <li><span>Воскресенье</span><b>11:00 — 19:00</b></li>
+        </ul>
+        <p class="footer-note">Онлайн-заказы — круглосуточно</p>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>&copy; 2026 DECOTA — учебный проект. Чубий Зоя Витальевна, ЭФБО-07-25.</p>
     </div>
   </footer>
 
   <button class="to-top" type="button" aria-label="Наверх">Наверх</button>
+  <dialog class="product-dialog" id="product-dialog" aria-label="Карточка товара">
+    <button class="product-dialog__close" id="product-dialog-close" type="button" aria-label="Закрыть">×</button>
+    <div class="product-dialog__body" id="product-dialog-body"></div>
+  </dialog>
+  <script>
+    // Предвыбор категории из ссылки на главной (?category=...)
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const category = params.get('category');
+      const select = document.getElementById('catalog-category');
+      if (category && select) {
+        select.value = category;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  </script>
 </body>
 </html>

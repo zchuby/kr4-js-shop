@@ -48,11 +48,16 @@
     });
   }
 
-  // Форма заявки на order.html: сообщение об успехе на странице.
+  // Форма оформления заказа на cart.html: очищаем корзину после успеха.
   handleForm('order-form', (form) => {
     const success = document.getElementById('success-message');
     form.reset();
     hideErrors(form);
+
+    if (window.RakursCart) {
+      window.RakursCart.clear();
+      document.dispatchEvent(new CustomEvent('cart:changed'));
+    }
 
     if (success) {
       success.hidden = false;
