@@ -1260,6 +1260,15 @@ body, .site-header, .product-card, .catalog-controls, .contact-channel,
 
 .blog-card__more:hover { border-bottom-color: var(--accent); }
 
+/* Вся карточка кликабельна: ссылка «Читать» растягивается на весь блок */
+.blog-card { position: relative; }
+.blog-card__more::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.blog-card:hover .blog-card__more { border-bottom-color: var(--accent); }
+
 @media (max-width: 900px) {
   .blog-list { grid-template-columns: 1fr 1fr; }
   .blog-card--featured { grid-template-columns: 1fr; }
